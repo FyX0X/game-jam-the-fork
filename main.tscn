@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bba3jxoxiatcl"]
+
+[ext_resource type="Script" uid="uid://cdhmbjpkhjquj" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2yge"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1bvp3"]
+distance = -444.0
+
+[node name="Main" type="Node" unique_id=1401410219]
+script = ExtResource("1_ig7tw")
+
+[node name="Player" parent="." unique_id=589509114 instance=ExtResource("2_h2yge")]
+position = Vector2(561, 267)
+
+[node name="HUD" parent="." unique_id=2134718799 instance=ExtResource("3_1bvp3")]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1122937159]
+physics_material_override = SubResource("PhysicsMaterial_h2yge")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1671806114]
+shape = SubResource("WorldBoundaryShape2D_1bvp3")

@@ -3,6 +3,7 @@ class_name Player
 
 signal stats_changed(hp: float, mp: float)
 
+@export var spell_scene: PackedScene # Drag your Spell.tscn here in the Inspector
 @export var max_health: float = 100
 @export var health_regen: float = 1
 @export var max_mana: float = 100
@@ -11,6 +12,11 @@ signal stats_changed(hp: float, mp: float)
 var mana: float
 var health: float
 var alive: bool
+
+
+# This will store the reference to your Main script
+var game_manager: GameManager = null
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -33,8 +39,28 @@ func _process(delta: float) -> void:
 	health += health_regen * delta
 	mana += mana_regen * delta
 	stats_changed.emit(health, mana)
+	
+	for level in range(1, 3):
+		var input_map_cast_spell: String = "p{id}_cast_spell_{lvl}".format({"id": player_id, "lvl": level})
+	
+		if (Input.is_action_just_pressed(input_map_cast_spell)):
+			var enemy: BaseEnemy = game_manager.get_front_enemy()
+			cast_spell(enemy, Spell.Element.NEUTRAL, level)
 
-
+func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
+	var spell: Spell = spell_scene.instantiate() as Spell
+	
+	# Setup BEFORE adding to tree
+	spell.setup(type, power_level)
+	
+	# Check mana (the spell now knows its own cost based on level!)
+	if mana >= spell.mana_cost:
+		mana -= spell.mana_cost
+		get_tree().root.add_child(spell)
+		spell.start_projectile(global_position, target)
+	else:
+		print("Insufficient Mana for Level ", power_level)
+		spell.queue_free() # Clean up the unused instance
 
 func take_damage(amount: float):
 	health -= amount

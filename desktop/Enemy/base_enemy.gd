@@ -31,9 +31,9 @@ func take_damage(amount):
 func get_hit(spell: Spell):
 	var damage = spell.damage
 	if spell.element == resistance:
-		damage / 2 
+		damage /= 2 
 	elif spell.element == weakness:
-		damage * 2
+		damage *= 2
 	take_damage(damage) 
 	
 func die():

@@ -19,6 +19,10 @@ func spawn_enemies():
 			$Enemies.add_child(enemy)
 			enemy.global_position = marker.global_position
 
+func get_enemies() -> Array[BaseEnemy]:
+	var list: Array[BaseEnemy] = []
+	list.assign($Enemies.get_children())
+	return list
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

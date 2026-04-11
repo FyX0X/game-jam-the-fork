@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://r6mapf0operp"]
-
-[ext_resource type="Script" uid="uid://djppw25dy37m5" path="res://Spells/spell.gd" id="1_0jlle"]
-
-[node name="Spell" type="Node2D" unique_id=1771007056]
-script = ExtResource("1_0jlle")

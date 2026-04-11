@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://caa66w5n0f540"]
 
 [ext_resource type="Script" uid="uid://beu7vyvyjrgq0" path="res://Player/player.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://bgmrrmtqxkip1" path="res://Interpretation/interpretation.gd" id="3_btcbx"]
+[ext_resource type="PackedScene" uid="uid://qu68nptwa68y" path="res://SpellDrawing/spell_drawing.tscn" id="2_4ntmi"]
 [ext_resource type="PackedScene" uid="uid://r6mapf0operp" path="res://Spell/spell.tscn" id="2_gwnis"]
 [ext_resource type="Texture2D" uid="uid://cnfghx0rmoibc" path="res://assets/images/wandSimple.png" id="3_gwnis"]
 [ext_resource type="Texture2D" uid="uid://csyttocm36ufd" path="res://assets/images/holy.png" id="4_k53q1"]
@@ -35,3 +37,6 @@ transparent_bg = true
 render_target_update_mode = 4
 
 [node name="SpellDrawing" parent="SpellDrawing/SpellDrawingViewport" unique_id=864804770 instance=ExtResource("2_4ntmi")]
+
+[node name="Interpretation" type="Node" parent="." unique_id=500597622]
+script = ExtResource("3_btcbx")

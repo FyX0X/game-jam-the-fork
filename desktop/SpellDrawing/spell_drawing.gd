@@ -19,7 +19,6 @@ func _ready() -> void:
 # --- DRAWING FUNCTIONS ---
 
 func _on_spell_started() -> void:
-	print("🪄 Spell drawing started!")
 	trace.clear_points()
 	is_first_point = true
 

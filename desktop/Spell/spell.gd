@@ -27,7 +27,7 @@ func setup(p_element: Element, p_level: int):
 	
 	# --- SCALING LOGIC ---
 	# Base damage 10, +10 per level
-	damage = 10 + (level * 10)
+	damage = 20 + (level * 15)
 	# Base cost 5, +5 per level
 	mana_cost = 5 + (level * 5)
 	

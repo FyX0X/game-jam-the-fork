@@ -1,8 +1,18 @@
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+
+func _ready() -> void:
+	Detection.sort_demande.connect(_spell_action)
+
+func _spell_action(spell : String):
+	match spell:
+		"SORT_HAUT":
+			spell_haut()
+
+func spell_haut():
+	print("Spell vers le haut")
 
 
 func _physics_process(delta: float) -> void:

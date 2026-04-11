@@ -34,9 +34,7 @@ func setup_ui():
 		var hud = hud_scene.instantiate()
 		player_hud_container.add_child(hud)
 		hud.setup(p.player_id, p.max_health, p.max_mana)
-		
-		# Connect the player's signals to the HUD
-		# This assumes your Player class has a 'stats_changed' signal
+		hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.stats_changed.connect(hud.update_ui)
 
 func get_random_player() -> Player:

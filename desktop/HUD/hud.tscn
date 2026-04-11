@@ -3,8 +3,9 @@
 [node name="HUD" type="CanvasLayer" unique_id=2134718799]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1033814106]
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1210647759]
 layout_mode = 2

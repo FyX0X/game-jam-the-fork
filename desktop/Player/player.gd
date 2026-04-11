@@ -14,7 +14,7 @@ func _ready() -> void:
 	health = max_health
 	mana = max_mana
 	alive = true
-	Detection.sort_demande.connect(_spell_action)
+#	Detection.sort_demande.connect(_spell_action)
 
 func _spell_action(spell: Spell):
 	print("_spell_action connected.")

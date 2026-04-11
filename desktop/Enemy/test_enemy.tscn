@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://fmliqggwioo8"]
+
+[ext_resource type="PackedScene" uid="uid://dafd4qs220arj" path="res://Enemy/base_enemy.tscn" id="1_xgdm8"]
+[ext_resource type="Texture2D" uid="uid://5p47hu7u3c2h" path="res://assets/images/dwarf.jpg" id="2_skam7"]
+
+[node name="TestEnemy" unique_id=780886422 instance=ExtResource("1_xgdm8")]
+
+[node name="Sprite3D" parent="." index="0" unique_id=1948572329]
+texture = ExtResource("2_skam7")

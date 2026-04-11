@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ct76uu6e2svar"]
+
+[ext_resource type="PackedScene" uid="uid://bectce1evxuqc" path="res://BaseRoom/base_room.tscn" id="1_tfuoy"]
+[ext_resource type="PackedScene" uid="uid://wgxw457vucfe" path="res://Enemy/zombie.tscn" id="2_r8h25"]
+
+[node name="Room01" unique_id=1686932265 instance=ExtResource("1_tfuoy")]
+enemy_scene = ExtResource("2_r8h25")

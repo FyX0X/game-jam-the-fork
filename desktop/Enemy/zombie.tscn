@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://fy5akovfo6yk" path="res://assets/images/BobLeZombie.png" id="2_thja3"]
 
 [node name="Zombie" unique_id=780886422 instance=ExtResource("1_2ujyl")]
+enemy_name = "Zombie"
 
 [node name="Sprite3D" parent="." index="0" unique_id=1948572329]
 texture = ExtResource("2_thja3")

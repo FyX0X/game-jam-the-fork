@@ -5,6 +5,7 @@ class_name BaseEnemy
 @export var max_health: int = 100
 @export var resistance = Spell.Element.NEUTRAL
 @export var weakness = Spell.Element.NEUTRAL
+@export var damage: int = 10
 var current_health: int
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -12,6 +13,8 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 func _ready():
 	current_health = max_health
 	$AnimationPlayer.play("idle")
+	$AttackTimer.wait_time = randf() + 0.5
+	$AttackTimer.start()
 
 func _physics_process(delta):
 	# All enemies use this basic gravity logic
@@ -35,3 +38,13 @@ func get_hit(spell: Spell):
 	
 func die():
 	queue_free()
+
+
+func _on_attack_timer_timeout() -> void:
+	$AnimationPlayer.play("attack")
+	
+	var main_node = get_tree().root.find_child("Main", true, false)
+	var target: Player = main_node.get_random_player()
+	target.take_damage(damage)
+	
+	print("enemy: ", enemy_name, " attacks player")

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://caa66w5n0f540"]
 
 [ext_resource type="Script" uid="uid://beu7vyvyjrgq0" path="res://Player/player.gd" id="1_l8h54"]
-[ext_resource type="PackedScene" uid="uid://qu68nptwa68y" path="res://SpellDrawing/spell_drawing.tscn" id="2_4ntmi"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hvfyp"]
 size = Vector2(100, 500)
@@ -24,5 +23,3 @@ pixel_size = 0.0005
 texture = SubResource("PlaceholderTexture2D_l8h54")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919647886]
-
-[node name="SpellDrawing" parent="." unique_id=270010130 instance=ExtResource("2_4ntmi")]

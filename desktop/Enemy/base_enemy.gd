@@ -41,8 +41,8 @@ func die():
 
 
 func _on_attack_timer_timeout() -> void:
+	return 
 	$AnimationPlayer.play("attack")
-	
 	var main_node = get_tree().root.find_child("Main", true, false)
 	var target: Player = main_node.get_random_player()
 	target.take_damage(damage)

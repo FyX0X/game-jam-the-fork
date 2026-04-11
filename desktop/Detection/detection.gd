@@ -1,9 +1,9 @@
 extends Node
 
-# --- LES SIGNAUX (Très important qu'ils soient tout en haut) ---
-signal debut_dessin()
-signal point_recu(position: Vector2)
-signal fin_dessin()
+# --- SIGNALS ---
+signal spell_started()
+signal point_received(raw_position: Vector2)
+signal spell_ended()
 
 var udp := PacketPeerUDP.new()
 var port := 8080
@@ -11,30 +11,27 @@ var port := 8080
 func _ready() -> void:
 	var err = udp.bind(port)
 	if err == OK:
-		print("🟢 Serveur UDP en écoute sur le port : ", port)
+		print("🟢 UDP Server listening on port: ", port)
 	else:
-		print("🔴 Erreur lors de l'ouverture du port udp : ", err)
+		print("🔴 Error opening UDP port: ", err)
 
 func _process(_delta: float) -> void:
-	# Tant qu'on reçoit des paquets de ton téléphone
 	while udp.get_available_packet_count() > 0:
 		var packet = udp.get_packet()
 		var message = packet.get_string_from_utf8()
+		print(message)
 
-		# On analyse le message
 		if message == "SPELL_BEGIN":
-			debut_dessin.emit()
+			spell_started.emit()
 			
 		elif message == "SPELL_END":
-			fin_dessin.emit()
+			spell_ended.emit()
 			
 		elif message.contains(","):
-			var decoupage = message.split(",")
+			var parts = message.split(",")
 			
-			# Si on a bien un X et un Y
-			if decoupage.size() == 2:
-				var x = decoupage[0].to_float()
-				var y = decoupage[1].to_float()
+			if parts.size() == 2:
+				var x = parts[0].to_float()
+				var y = parts[1].to_float()
 				
-				# On envoie les coordonnées sous forme de vecteur
-				point_recu.emit(Vector2(x, y))
+				point_received.emit(Vector2(x, y))

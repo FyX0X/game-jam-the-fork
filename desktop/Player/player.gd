@@ -43,4 +43,7 @@ func take_damage(amount: float):
 
 func die():
 	alive = false
-	pass
+	health = 0
+	mana = 0
+	stats_changed.emit(health, mana)
+	hide()

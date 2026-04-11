@@ -19,7 +19,6 @@ func _ready() -> void:
 func _spell_action(spell: Spell):
 	print("_spell_action connected.")
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if !alive:
@@ -27,3 +26,15 @@ func _process(delta: float) -> void:
 	
 	health += health_regen * delta
 	mana += mana_regen * delta
+
+
+
+func take_damage(amount: float):
+	health -= amount
+	$AnimationPlayer.play("Hurt")
+	if health <= 0:
+		die()
+
+func die():
+	alive = false
+	pass

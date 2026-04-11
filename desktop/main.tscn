@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://565ox4h4snyf" path="res://assets/images/the_fork_logo.png" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://dsfp5sbxxm008" path="res://Detection/Detection.tscn" id="5_lquwl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
 size = Vector2(400, 401)
@@ -38,3 +39,5 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1671806114]
 shape = SubResource("WorldBoundaryShape2D_1bvp3")
+
+[node name="Detection" parent="." unique_id=1209586569 instance=ExtResource("5_lquwl")]

@@ -15,6 +15,14 @@ run/main_scene="uid://bba3jxoxiatcl"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Detection="*uid://likxh77q2bpf"
+
+[editor]
+
+version_control/autoload_on_startup=true
+
 [input]
 
 move_left={

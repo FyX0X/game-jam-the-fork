@@ -70,5 +70,7 @@ func get_random_player() -> Player:
 
 func get_front_enemy() -> BaseEnemy:
 	var enemies: Array[BaseEnemy] = current_room_node.get_enemies()
+	if enemies.is_empty():
+		return null # Return nothing if everyone is dead
 	return enemies[0]
 	

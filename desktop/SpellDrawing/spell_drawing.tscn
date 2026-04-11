@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ds7aiok3refhi" path="res://SpellDrawing/spell_drawing.gd" id="1_fhj53"]
 
-[node name="SpellDrawing" type="SubViewport" unique_id=270010130]
+[node name="SpellDrawing" type="Node2D" unique_id=864804770]
 script = ExtResource("1_fhj53")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1723447110]
-
-[node name="Line2D" type="Line2D" parent="Node2D" unique_id=844433971]
+[node name="Trace" type="Line2D" parent="." unique_id=375996418]

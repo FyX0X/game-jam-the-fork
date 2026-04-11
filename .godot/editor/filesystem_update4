@@ -1,0 +1,4 @@
+res://main.tscn
+res://Player/player.gd
+res://Detection/detection.tscn
+res://Detection/detection.gd

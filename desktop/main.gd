@@ -1,5 +1,5 @@
 extends Node
-
+class_name GameManager
 
 @export var two_player_mode: bool = true
 @onready var player1: Player = $Player1
@@ -14,6 +14,10 @@ var current_room_index: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	# Give the players a direct link to this script
+	player1.game_manager = self
+	player2.game_manager = self
+
 	active_players.clear()
 	
 	active_players.append(player1)

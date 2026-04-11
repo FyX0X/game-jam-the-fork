@@ -9,6 +9,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready():
 	current_health = max_health
+	$AnimationPlayer.play("idle")
 
 func _physics_process(delta):
 	# All enemies use this basic gravity logic
@@ -18,7 +19,7 @@ func _physics_process(delta):
 
 func take_damage(amount):
 	current_health -= amount
-	# $AnimationPlayer.play("Hurt")
+	$AnimationPlayer.play("Hurt")
 	if current_health <= 0:
 		die()
 

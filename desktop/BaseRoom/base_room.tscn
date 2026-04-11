@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bectce1evxuqc"]
 
 [ext_resource type="PackedScene" uid="uid://ddvv32m206oas" path="res://BaseRoom/wall_default.tscn" id="1_hkqi0"]
+[ext_resource type="PackedScene" uid="uid://wgxw457vucfe" path="res://Enemy/zombie.tscn" id="2_7k4pw"]
 
 [node name="BaseRoom" type="Node3D" unique_id=1686932265]
 
@@ -20,4 +21,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5, 
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5, 5, 0)
 
 [node name="Floor" parent="." unique_id=14211865 instance=ExtResource("1_hkqi0")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, 0)
+
+[node name="Enemies" type="Node3D" parent="." unique_id=1394863384]
+
+[node name="Zombie" parent="Enemies" unique_id=780886422 instance=ExtResource("2_7k4pw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45520735, 0)

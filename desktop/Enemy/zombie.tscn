@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ccmj61ijx2qmb"]
+[gd_scene format=3 uid="uid://wgxw457vucfe"]
 
 [ext_resource type="PackedScene" uid="uid://dafd4qs220arj" path="res://Enemy/base_enemy.tscn" id="1_2ujyl"]
 [ext_resource type="Texture2D" uid="uid://fy5akovfo6yk" path="res://assets/images/BobLeZombie.png" id="2_thja3"]

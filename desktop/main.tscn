@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://bba3jxoxiatcl"]
+[gd_scene format=3 uid="uid://cjdja1q7jedhd"]
 
 [ext_resource type="Script" uid="uid://cdhmbjpkhjquj" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://bectce1evxuqc" path="res://BaseRoom/base_room.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://ct76uu6e2svar" path="res://BaseRoom/room_01.tscn" id="5_7mycd"]
 [ext_resource type="PackedScene" uid="uid://dsfp5sbxxm008" path="res://Detection/Detection.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node" unique_id=1401410219]
@@ -16,4 +16,4 @@ position = Vector2(561, 267)
 
 [node name="Detection" parent="." unique_id=1209586569 instance=ExtResource("5_lquwl")]
 
-[node name="BaseRoom" parent="." unique_id=1686932265 instance=ExtResource("5_7mycd")]
+[node name="Room01" parent="." unique_id=1686932265 instance=ExtResource("5_7mycd")]

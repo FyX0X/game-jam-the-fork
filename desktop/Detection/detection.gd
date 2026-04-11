@@ -1,5 +1,7 @@
 extends Node
 
+signal sort_demande(spell)
+
 var udp = PacketPeerUDP.new()
 var port = 8080
 
@@ -22,14 +24,11 @@ func _process(delta: float) -> void:
 		var message = packet.get_string_from_utf8()
 
 		# (Optionnel) On peut récupérer l'IP et le port de l'expéditeur
-		var sender_ip = udp.get_packet_ip()
-		var sender_port = udp.get_packet_port()
-		print(packet)
 		print("Message reçu -> %s" % [message])
 
 		# Déclencher la fonction
-		if message == "SORT_HAUT":
-			tir_du_magicien()
+		if message:
+			sort_demande.emit(message)
 
 func tir_du_magicien():
 	print("Pif Paf ! Le magicien lance un sort vers le haut !")

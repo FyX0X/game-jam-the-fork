@@ -19,7 +19,6 @@ func _process(_delta: float) -> void:
 	while udp.get_available_packet_count() > 0:
 		var packet = udp.get_packet()
 		var message = packet.get_string_from_utf8()
-		print(message)
 
 		if message == "SPELL_BEGIN":
 			spell_started.emit()

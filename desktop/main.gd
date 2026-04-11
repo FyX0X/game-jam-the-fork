@@ -59,6 +59,9 @@ func load_room(index: int):
 	# 3. Add it to the "World" slot
 	$World.add_child(current_room_node)
 	
+	# 4. connect signal
+	current_room_node.room_cleared.connect(_on_room_cleared)
+	
 	current_room_index = index
 	
 	print("Loaded Room: ", current_room_node.name)
@@ -73,4 +76,13 @@ func get_front_enemy() -> BaseEnemy:
 	if enemies.is_empty():
 		return null # Return nothing if everyone is dead
 	return enemies[0]
+
+func _on_room_cleared():
+	print("Room cleared! Moving to next level...")
 	
+	# Optional: Add a small delay so the player can see the last enemy explode
+	await get_tree().create_timer(1.5).timeout
+	
+	# Load the next index in the list
+	var next_index = current_room_index + 1
+	load_room(next_index)

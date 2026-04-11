@@ -2,12 +2,15 @@ extends Node3D
 
 class_name BaseRoom
 
+signal room_cleared
+
 # This allows you to choose which enemy scene to load for each room
 @export var enemy_scene: PackedScene 
 @export var enemy_count: int = 3
 
 func _ready():
 	spawn_enemies()
+	$Enemies.child_exiting_tree.connect(_on_enemy_removed)
 
 func spawn_enemies():
 	# Loop through the Marker3Ds we placed in the 
@@ -27,3 +30,13 @@ func get_enemies() -> Array[BaseEnemy]:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _on_enemy_removed(_node):
+	print("_on_enemy_removed() called")
+	# We use call_deferred to wait until the node is fully gone from the tree
+	check_room_status.call_deferred()
+
+func check_room_status():
+	if $Enemies.get_child_count() == 0:
+		print("check_room_status: Room EMPTY !!!")
+		room_cleared.emit()

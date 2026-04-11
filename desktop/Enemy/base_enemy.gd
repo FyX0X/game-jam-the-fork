@@ -2,7 +2,7 @@ extends CharacterBody3D
 class_name BaseEnemy
 
 @export var enemy_name: String = "Base Enemy"
-@export var max_health: int = 10
+@export var max_health: int = 100
 var current_health: int
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")

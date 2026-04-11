@@ -5,8 +5,12 @@ extends Node
 @onready var player1: Player = $Player1
 @onready var player2: Player = $Player2
 @onready var player_hud_container = $HUD/MarginContainer/HBoxContainer
-@export var hud_scene: PackedScene # Drag PlayerHUD.tscn here
+@export var hud_scene: PackedScene
+@export var room_list: Array[PackedScene]
 var active_players = []
+
+var current_room_node: BaseRoom = null
+var current_room_index: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +24,8 @@ func _ready() -> void:
 		player2.show()
 	
 	setup_ui()
+	
+	load_room(0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,7 +43,28 @@ func setup_ui():
 		hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.stats_changed.connect(hud.update_ui)
 
+func load_room(index: int):
+	# 1. Clean up the old room
+	if current_room_node != null:
+		current_room_node.queue_free()
+	
+	# 2. Instance the new room
+	var new_room_resource = room_list[index]
+	current_room_node = new_room_resource.instantiate() as BaseRoom
+	
+	# 3. Add it to the "World" slot
+	$World.add_child(current_room_node)
+	
+	current_room_index = index
+	
+	print("Loaded Room: ", current_room_node.name)
+
 func get_random_player() -> Player:
 	if (active_players.is_empty()):
 		return null
 	return active_players.pick_random()
+
+func get_front_enemy() -> BaseEnemy:
+	var enemies: Array[BaseEnemy] = current_room_node.get_enemies()
+	return enemies[0]
+	

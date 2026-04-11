@@ -97,3 +97,7 @@ shape = SubResource("CapsuleShape3D_xjnqo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2113082921]
 libraries/ = SubResource("AnimationLibrary_r6ij1")
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=32954614]
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

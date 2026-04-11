@@ -1,4 +1,5 @@
 extends Node3D
+class_name Player
 
 @export var max_health: float = 100
 @export var health_regen: float = 1
@@ -15,6 +16,7 @@ func _ready() -> void:
 	mana = max_mana
 	alive = true
 	Detection.sort_demande.connect(_spell_action)
+	hide()
 
 func _spell_action(spell: Spell):
 	print("_spell_action connected.")

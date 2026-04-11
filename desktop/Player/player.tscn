@@ -29,6 +29,8 @@ texture = SubResource("PlaceholderTexture2D_l8h54")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919647886]
 
 [node name="SpellDrawing" type="Sprite3D" parent="." unique_id=741430933]
+offset = Vector2(0, 200)
+pixel_size = 0.003
 texture = SubResource("ViewportTexture_4ntmi")
 
 [node name="SpellDrawingViewport" type="SubViewport" parent="SpellDrawing" unique_id=970357406]

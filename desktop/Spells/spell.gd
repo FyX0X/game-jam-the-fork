@@ -18,6 +18,6 @@ func _ready():
 	print("Sort de type ", element, " initialisé.")
 
 # Une fonction que tous les sorts utiliseront
-func lancer_sort(enemy: BaseEnemy):
+func cast_spell(enemy: BaseEnemy):
 	enemy.take_damage(damage)
 	print("Lancement du sort ! Dégâts prévus : ", damage)

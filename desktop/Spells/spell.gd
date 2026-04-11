@@ -19,5 +19,4 @@ func _ready():
 
 # Une fonction que tous les sorts utiliseront
 func cast_spell(enemy: BaseEnemy):
-	enemy.take_damage(damage)
-	print("Lancement du sort ! Dégâts prévus : ", damage)
+	enemy.get_hit(self)

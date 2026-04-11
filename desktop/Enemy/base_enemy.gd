@@ -3,6 +3,8 @@ class_name BaseEnemy
 
 @export var enemy_name: String = "Base Enemy"
 @export var max_health: int = 100
+@export var resistance = Spell.Element.NEUTRAL
+@export var weakness = Spell.Element.NEUTRAL
 var current_health: int
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
@@ -23,5 +25,13 @@ func take_damage(amount):
 	if current_health <= 0:
 		die()
 
+func get_hit(spell: Spell):
+	var damage = spell.damage
+	if spell.element == resistance:
+		damage / 2 
+	elif spell.element == weakness:
+		damage * 2
+	take_damage(damage) 
+	
 func die():
 	queue_free()

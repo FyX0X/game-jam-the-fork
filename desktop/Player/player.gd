@@ -18,12 +18,9 @@ func _ready() -> void:
 	health = max_health
 	mana = max_mana
 	alive = true
-<<<<<<< HEAD
-#	Detection.sort_demande.connect(_spell_action)
-=======
+
 	hide()
 	stats_changed.emit(health, mana)
->>>>>>> 839da905deb83c21555009daca556ee1f7abdacf
 
 func _spell_action(spell: Spell):
 	print("_spell_action connected.")

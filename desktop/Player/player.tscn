@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://caa66w5n0f540"]
 
 [ext_resource type="Script" uid="uid://beu7vyvyjrgq0" path="res://Player/player.gd" id="1_l8h54"]
+
 [ext_resource type="PackedScene" uid="uid://r6mapf0operp" path="res://Spell/spell.tscn" id="2_gwnis"]
 [ext_resource type="Texture2D" uid="uid://cnfghx0rmoibc" path="res://assets/images/wandSimple.png" id="3_gwnis"]
 [ext_resource type="Texture2D" uid="uid://csyttocm36ufd" path="res://assets/images/holy.png" id="4_k53q1"]
+
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4ntmi"]
+viewport_path = NodePath("SpellDrawing/SpellDrawingViewport")
 
 [node name="Player" type="Node3D" unique_id=500332143]
 script = ExtResource("1_l8h54")
@@ -21,3 +26,14 @@ pixel_size = 0.003
 texture = ExtResource("4_k53q1")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919647886]
+
+[node name="SpellDrawing" type="Sprite3D" parent="." unique_id=741430933]
+offset = Vector2(0, 200)
+pixel_size = 0.003
+texture = SubResource("ViewportTexture_4ntmi")
+
+[node name="SpellDrawingViewport" type="SubViewport" parent="SpellDrawing" unique_id=970357406]
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="SpellDrawing" parent="SpellDrawing/SpellDrawingViewport" unique_id=864804770 instance=ExtResource("2_4ntmi")]

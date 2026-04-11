@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ntfeowhfpc7y"]
+
+[ext_resource type="Script" uid="uid://bgmrrmtqxkip1" path="res://Interpretation/interpretation.gd" id="1_al4s0"]
+
+[node name="Interpretation" type="Node" unique_id=789893015]
+script = ExtResource("1_al4s0")

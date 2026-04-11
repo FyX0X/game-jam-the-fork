@@ -40,12 +40,21 @@ func setup(p_element: Element, p_level: int):
 func _apply_visuals():
 	# Wait until the node is in the scene tree so @onready vars work
 	if not is_node_ready(): await ready
-	
+	var explode_material = $ExplosionParticles.process_material as ParticleProcessMaterial
+
 	match element:
-		Element.FIRE: sprite.modulate = Color.RED
-		Element.WATER: sprite.modulate = Color.BLUE
-		Element.PLANTS: sprite.modulate = Color.GREEN
-		Element.HOLY: sprite.modulate = Color.GOLD
+		Element.FIRE: 
+			sprite.modulate = Color.RED
+			explode_material.color = Color.ORANGE_RED
+		Element.WATER: 
+			sprite.modulate = Color.BLUE
+			explode_material.color = Color.BLUE
+		Element.PLANTS: 
+			sprite.modulate = Color.GREEN
+			explode_material.color = Color.GREEN
+		Element.HOLY: 
+			sprite.modulate = Color.GOLD
+			explode_material.color = Color.GOLD
 
 
 func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
@@ -63,5 +72,23 @@ func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
 			target_enemy.get_hit(self)
 		else:
 			print("Spell missed! Target was already destroyed.")
-		queue_free() # Remove the spell from the world
+		explode() # Remove the spell from the world
 	)
+
+
+func explode():
+	# 1. Hide the projectile sprite and trail so they don't look stuck
+	$Sprite3D.hide()
+	# $GPUParticles3D.emitting = false # Stop the trail
+	
+	# 2. Trigger the explosion visuals
+	var explosion = $ExplosionParticles
+	explosion.emitting = true
+	
+	# 3. Play sound (optional)
+	$AudioStreamPlayer3D.play()
+	
+	# 4. Wait for the particles to finish before deleting the spell
+	# This ensures the "smoke" doesn't vanish instantly
+	await get_tree().create_timer(explosion.lifetime).timeout
+	queue_free()

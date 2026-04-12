@@ -2,9 +2,10 @@ extends Node
 
 # --- SIGNALS ---
 signal spell_started()
-signal point_received(raw_position: Vector2)
+signal point_received(p_id , raw_position: Vector2)
 signal spell_ended()
 signal toggle_book(p_id:int)
+signal change_skin(p_id:int)
 
 var udp := PacketPeerUDP.new()
 var port := 8080
@@ -39,6 +40,8 @@ func _process(_delta: float) -> void:
 				point_received.emit(p_id, pos)
 		elif message == "TOGGLE_BOOK":
 			toggle_book.emit(p_id)
+		elif message == "CHANGE_SKIN":
+			change_skin.emit(p_id)
 	
 	if Input.is_action_just_pressed("p1_book"):
 		toggle_book.emit(1)

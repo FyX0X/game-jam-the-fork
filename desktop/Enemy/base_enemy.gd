@@ -17,6 +17,7 @@ var game_manager: GameManager = null
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready():
+	max_health *= Global.nb_joueurs
 	current_health = max_health
 	if idle_texture:
 		$Sprite3D.texture = idle_texture

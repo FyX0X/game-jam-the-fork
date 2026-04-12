@@ -132,8 +132,8 @@ func get_front_enemy() -> BaseEnemy:
 
 func _on_room_cleared() -> void:
 	print("Room cleared! Moving to next level...")
-	player1.health += player1.max_health * 0.25
-	player2.health += player2.max_health * 0.25
+	for player in active_players:
+		player.health += player.max_health * 0.25
 	
 	# Optional: Add a small delay so the player can see the last enemy explode
 	await get_tree().create_timer(1.5).timeout

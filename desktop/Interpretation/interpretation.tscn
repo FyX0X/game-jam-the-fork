@@ -4,3 +4,4 @@
 
 [node name="Interpretation" type="Node" unique_id=789893015]
 script = ExtResource("1_al4s0")
+is_recording = true

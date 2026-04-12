@@ -26,6 +26,8 @@ func _ready() -> void:
 	if (two_player_mode):
 		active_players.append(player2)
 		player2.show()
+	else:
+		player2.queue_free()
 	
 	setup_ui()
 	

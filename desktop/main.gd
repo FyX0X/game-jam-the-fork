@@ -140,6 +140,10 @@ func _on_room_cleared() -> void:
 	
 	# Load the next index in the list
 	var next_index = current_room_index + 1
+	if next_index == 5:
+		get_tree().change_scene_to_file("res://EndMenu/win_menu.tscn")
+		return
+	
 	if next_index < room_list.size():
 		load_room(next_index)
 		return

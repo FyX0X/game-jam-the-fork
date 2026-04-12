@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5p47hu7u3c2h"
+path.s3tc="res://.godot/imported/dwarf.jpg-4410e98a6748c998ce2cb9ceb3932e6d.s3tc.ctex"
 path.etc2="res://.godot/imported/dwarf.jpg-4410e98a6748c998ce2cb9ceb3932e6d.etc2.ctex"
 metadata={
-"imported_formats": ["etc2_astc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/dwarf.jpg"
-dest_files=["res://.godot/imported/dwarf.jpg-4410e98a6748c998ce2cb9ceb3932e6d.etc2.ctex"]
+dest_files=["res://.godot/imported/dwarf.jpg-4410e98a6748c998ce2cb9ceb3932e6d.s3tc.ctex", "res://.godot/imported/dwarf.jpg-4410e98a6748c998ce2cb9ceb3932e6d.etc2.ctex"]
 
 [params]
 

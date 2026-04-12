@@ -48,6 +48,7 @@ tint_under = Color(0, 0, 0, 1)
 tint_progress = Color(0, 0, 1, 1)
 
 [node name="BookHUD" type="TextureRect" parent="VBoxContainer" unique_id=793524376]
+visible = false
 layout_mode = 2
 texture = ExtResource("3_ch0hl")
 expand_mode = 5

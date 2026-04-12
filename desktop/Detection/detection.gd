@@ -39,3 +39,8 @@ func _process(_delta: float) -> void:
 				point_received.emit(p_id, pos)
 		elif message == "TOGGLE_BOOK":
 			toggle_book.emit(p_id)
+	
+	if Input.is_action_just_pressed("p1_book"):
+		toggle_book.emit(1)
+	if (Input.is_action_just_pressed("p2_book")):
+		toggle_book.emit(2)

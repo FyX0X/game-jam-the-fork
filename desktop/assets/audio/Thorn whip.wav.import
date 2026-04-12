@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://vgdpvqppwfbc"
+path="res://.godot/imported/Thorn whip.wav-3696c3b4341126e5bf2ed9daecb3ce37.sample"
+
+[deps]
+
+source_file="res://assets/audio/Thorn whip.wav"
+dest_files=["res://.godot/imported/Thorn whip.wav-3696c3b4341126e5bf2ed9daecb3ce37.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

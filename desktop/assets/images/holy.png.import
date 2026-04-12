@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://csyttocm36ufd"
+path.s3tc="res://.godot/imported/holy.png-5ba77a5f2395ffe376455de22283c8cf.s3tc.ctex"
 path.etc2="res://.godot/imported/holy.png-5ba77a5f2395ffe376455de22283c8cf.etc2.ctex"
 metadata={
-"imported_formats": ["etc2_astc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/holy.png"
-dest_files=["res://.godot/imported/holy.png-5ba77a5f2395ffe376455de22283c8cf.etc2.ctex"]
+dest_files=["res://.godot/imported/holy.png-5ba77a5f2395ffe376455de22283c8cf.s3tc.ctex", "res://.godot/imported/holy.png-5ba77a5f2395ffe376455de22283c8cf.etc2.ctex"]
 
 [params]
 

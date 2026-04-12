@@ -4,7 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://fy5akovfo6yk" path="res://assets/images/BobLeZombie.png" id="2_thja3"]
 [ext_resource type="Texture2D" uid="uid://dn0u84wg8focb" path="res://assets/images/BobLeZombieATK.png" id="3_gmocj"]
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_gmocj"]
+viewport_path = NodePath("HealthBarContainer/SubViewport")
+
 [node name="Zombie" unique_id=780886422 instance=ExtResource("1_2ujyl")]
 enemy_name = "Zombie"
+weakness = 5
 idle_texture = ExtResource("2_thja3")
 attack_texture = ExtResource("3_gmocj")
+
+[node name="Sprite3D" parent="HealthBarContainer" parent_id_path=PackedInt32Array(1440927642) index="0" unique_id=198712967]
+texture = SubResource("ViewportTexture_gmocj")

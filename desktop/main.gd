@@ -59,7 +59,10 @@ func _ready() -> void:
 	
 	setup_ui()
 	
-	load_room(0)
+	if Global.is_pvp_mode == true:
+		load_room(5)
+	else:
+		load_room(0)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -72,11 +75,18 @@ func process_spell_signal(p_id: int, spell_name: String) -> void:
 	if !spell_data.has(spell_name):
 		return
 	
-	print("process_spell_signal: p:%d, spell_name: %s", p_id, spell_name)
 	var player: Player = player1 if p_id == 1 else player2
-	var enemy: BaseEnemy = get_front_enemy()
+	var target: Node3D
+	
+	if Global.is_pvp_mode:
+		# En PvP, le joueur cible l'autre joueur
+		target = player2 if p_id == 1 else player1
+	else:
+		# En PvE, on garde le comportement classique
+		target = get_front_enemy()
+	
 	var spell_dict = spell_data[spell_name]
-	player.cast_spell(enemy, spell_dict["element"], spell_dict["level"])
+	player.cast_spell(target, spell_dict["element"], spell_dict["level"])
 	
 
 func setup_ui():
@@ -134,10 +144,17 @@ func _on_room_cleared() -> void:
 	print("_on_room_cleared: You Won.")
 	get_tree().change_scene_to_file("res://EndMenu/win_menu.tscn")
 
-func on_player_death():
-	player_alive -= 1
-	if player_alive <= 0:
-		get_tree().change_scene_to_file("res://EndMenu/death_menu.tscn")
+func on_player_death(dead_player_id: int = 0):
+	if Global.is_pvp_mode:
+		var winner_id = 2 if dead_player_id == 1 else 1
+		print("Fin du mode 1V1, le joueur ", winner_id, " a gagné !")
+		# Rediriger vers un menu de victoire PvP spécifique si besoin
+		get_tree().change_scene_to_file("res://EndMenu/win_menu.tscn") 
+	else:
+		# Logique PvE existante
+		player_alive -= 1
+		if player_alive <= 0:
+			get_tree().change_scene_to_file("res://EndMenu/death_menu.tscn")
 		
 
 func toggle_player_book_hud(player_index: int) -> void:

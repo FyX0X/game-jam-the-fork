@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 	if (Input.is_action_just_pressed("hurt_player_debug")):
 		take_damage(100)
 
-func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
+func cast_spell(target: Node3D, type: Spell.Element, power_level: int):
 
 	if book_held:
 		print("book is held, cannot cast spell!")
@@ -119,7 +119,7 @@ func die():
 	if (book_held):
 		toggle_small_book()
 	hide()
-	game_manager.on_player_death()
+	game_manager.on_player_death(player_id)
 
 func toggle_small_book() -> void:
 	if !alive:

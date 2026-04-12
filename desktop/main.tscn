@@ -10,11 +10,12 @@
 [ext_resource type="PackedScene" uid="uid://yjctq5vythn6" path="res://BaseRoom/room_04.tscn" id="6_efxa6"]
 [ext_resource type="PackedScene" uid="uid://ntfeowhfpc7y" path="res://Interpretation/interpretation.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://cbux6p15g0ic7" path="res://BaseRoom/room_05.tscn" id="7_dg77c"]
+[ext_resource type="PackedScene" uid="uid://8jpavckfntki" path="res://BaseRoom/room_06.tscn" id="8_efxa6"]
 
 [node name="Main" type="Node" unique_id=1401410219]
 script = ExtResource("1_ig7tw")
 hud_scene = ExtResource("2_7mycd")
-room_list = Array[PackedScene]([ExtResource("5_7mycd"), ExtResource("4_7mycd"), ExtResource("5_4c57u"), ExtResource("6_efxa6"), ExtResource("7_dg77c")])
+room_list = Array[PackedScene]([ExtResource("5_7mycd"), ExtResource("4_7mycd"), ExtResource("5_4c57u"), ExtResource("6_efxa6"), ExtResource("7_dg77c"), ExtResource("8_efxa6")])
 
 [node name="HUD" parent="." unique_id=2134718799 instance=ExtResource("3_1bvp3")]
 

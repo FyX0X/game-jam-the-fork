@@ -76,7 +76,7 @@ func _apply_visuals():
 			explode_material.color = Color.SADDLE_BROWN
 
 
-func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
+func start_projectile(start_pos: Vector3, target_enemy: Node3D):
 	global_position = start_pos
 	
 	# 3. Play sound (optional)
@@ -91,7 +91,12 @@ func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
 	tween.finished.connect(func():
 # --- THE SAFETY CHECK ---
 		if is_instance_valid(target_enemy):
-			target_enemy.get_hit(self)
+			if target_enemy.has_method("get_hit"):
+				# C'est un ennemi (comportement PvE classique)
+				target_enemy.get_hit(self)
+			elif target_enemy.has_method("take_damage"):
+				# C'est un joueur (nouveau comportement PvP 1V1)
+				target_enemy.take_damage(damage)
 		else:
 			print("Spell missed! Target was already destroyed.")
 		explode() # Remove the spell from the world

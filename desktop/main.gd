@@ -136,3 +136,10 @@ func on_player_death():
 	player_alive -= 1
 	if player_alive <= 0:
 		get_tree().change_scene_to_file("res://EndMenu/death_menu.tscn")
+		
+
+func toggle_player_book_hud(player_index: int) -> void:
+	# Check if the player exists in the container
+	if player_index < player_hud_container.get_child_count():
+		var player_hud: PlayerHUD = player_hud_container.get_child(player_index)
+		player_hud.toggle_book_hud()

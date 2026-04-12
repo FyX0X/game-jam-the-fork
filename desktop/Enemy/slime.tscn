@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3chjmiglllrm"]
+
+[ext_resource type="PackedScene" uid="uid://dafd4qs220arj" path="res://Enemy/base_enemy.tscn" id="1_abhn7"]
+[ext_resource type="Texture2D" uid="uid://jhpmg4vebdlf" path="res://assets/images/JohnLeSlime.png" id="2_6ksop"]
+
+[node name="Slime" unique_id=780886422 instance=ExtResource("1_abhn7")]
+enemy_name = "Slime"
+max_health = 120
+resistance = 1
+weakness = 3
+damage = 5
+
+[node name="Sprite3D" parent="." index="0" unique_id=1948572329]
+texture = ExtResource("2_6ksop")

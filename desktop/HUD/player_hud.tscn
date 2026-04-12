@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://dl7xujthtt4oc"]
 
 [ext_resource type="Script" uid="uid://ddh7qvd74pjpy" path="res://HUD/player_hud.gd" id="1_t0bti"]
+[ext_resource type="Texture2D" uid="uid://d21k6kv8sf0jg" path="res://assets/images/rectangle.png" id="2_81i1k"]
 
 [node name="PlayerHUD" type="Control" unique_id=2068286326]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 140.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_right = 70.0
 offset_bottom = 137.0
+grow_horizontal = 2
 script = ExtResource("1_t0bti")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1527997543]
@@ -14,17 +19,26 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -24.5
-offset_right = 24.5
-offset_bottom = 85.0
+offset_left = -75.0
+offset_right = 75.0
+offset_bottom = 93.0
 grow_horizontal = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=280461184]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 text = "Player"
 
-[node name="HealthBar" type="ProgressBar" parent="VBoxContainer" unique_id=71988609]
+[node name="HealthBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=163778035]
 layout_mode = 2
+texture_under = ExtResource("2_81i1k")
+texture_progress = ExtResource("2_81i1k")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(1, 0, 0, 1)
 
-[node name="ManaBar" type="ProgressBar" parent="VBoxContainer" unique_id=1471220325]
+[node name="ManaBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=1730345778]
 layout_mode = 2
+texture_under = ExtResource("2_81i1k")
+texture_progress = ExtResource("2_81i1k")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(0, 0, 1, 1)

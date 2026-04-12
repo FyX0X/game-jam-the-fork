@@ -37,6 +37,7 @@ var game_manager: GameManager = null
 var hud: PlayerHUD = null
 
 @onready var wand_hand: Node3D = $WandHand
+@onready var wand: Sprite3D = $WandHand/Wand
 
 
 # Called when the node enters the scene tree for the first time.
@@ -116,7 +117,7 @@ func _on_change_skin(p_id: int) -> void:
 	current_wand_index = (current_wand_index + 1) % wand_list.size()
 	
 	# On applique la nouvelle texture au Sprite3D "Wand" 
-	$Wand.texture = wand_list[current_wand_index]
+	wand.texture = wand_list[current_wand_index]
 	
 	print("Joueur ", player_id, " - Nouvelle baguette équipée : ", wand_list[current_wand_index].resource_path.get_file())
 

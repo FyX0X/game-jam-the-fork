@@ -46,6 +46,9 @@ func _process(delta: float) -> void:
 		if (Input.is_action_just_pressed(input_map_cast_spell)):
 			var enemy: BaseEnemy = game_manager.get_front_enemy()
 			cast_spell(enemy, Spell.Element.NEUTRAL, level)
+	
+	if (Input.is_action_just_pressed("hurt_player_debug")):
+		take_damage(100)
 
 func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 	if !is_instance_valid(target):

@@ -80,7 +80,7 @@ func get_front_enemy() -> BaseEnemy:
 		return null # Return nothing if everyone is dead
 	return enemies[0]
 
-func _on_room_cleared():
+func _on_room_cleared() -> void:
 	print("Room cleared! Moving to next level...")
 	
 	# Optional: Add a small delay so the player can see the last enemy explode
@@ -88,4 +88,9 @@ func _on_room_cleared():
 	
 	# Load the next index in the list
 	var next_index = current_room_index + 1
-	load_room(next_index)
+	if next_index < room_list.size():
+		load_room(next_index)
+		return
+	
+	# TODO end of game.
+	print("_on_room_cleared: You Won.")

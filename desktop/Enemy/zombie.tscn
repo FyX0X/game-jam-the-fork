@@ -10,6 +10,7 @@ viewport_path = NodePath("HealthBarContainer/SubViewport")
 [node name="Zombie" unique_id=780886422 instance=ExtResource("1_2ujyl")]
 enemy_name = "Zombie"
 weakness = 5
+damage = 9
 idle_texture = ExtResource("2_thja3")
 attack_texture = ExtResource("3_gmocj")
 

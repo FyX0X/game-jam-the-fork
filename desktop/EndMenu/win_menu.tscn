@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://nebvvkxvwt8w" path="res://EndMenu/death_menu.gd" id="1_0a5xm"]
 
-[node name="DeathMenu" type="Control" unique_id=562659109]
+[node name="WinMenu" type="Control" unique_id=562659109]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,4 +49,5 @@ text = "Quit
 "
 
 [connection signal="pressed" from="VBoxContainer/Resart" to="." method="_on_resart_pressed"]
+[connection signal="toggled" from="VBoxContainer/ModeMulti" to="." method="_on_mode_multi_toggled"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

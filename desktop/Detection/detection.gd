@@ -10,6 +10,7 @@ signal change_skin(p_id:int)
 var udp := PacketPeerUDP.new()
 var port := 8080
 
+
 func _ready() -> void:
 	var err = udp.bind(port)
 	if err == OK:

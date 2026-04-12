@@ -4,9 +4,10 @@ class_name Spell
 enum Element {
 	NEUTRAL,
 	FIRE,
-	WATER,
+	ICE,
 	PLANTS,
-	HOLY
+	HOLY,
+	ROCK
 }
 
 # Properties calculated at birth
@@ -15,10 +16,14 @@ var level: int
 var damage: int
 var mana_cost: int
 
+@export var rotation_speed: float = 5
 @onready var sprite = $Sprite3D
 
 func _ready():
 	pass
+
+func _process(delta: float) -> void:
+	$Sprite3D.rotate_z(delta * rotation_speed)
 	
 # This is our "Constructor"
 func setup(p_element: Element, p_level: int):
@@ -46,7 +51,7 @@ func _apply_visuals():
 		Element.FIRE: 
 			sprite.modulate = Color.RED
 			explode_material.color = Color.ORANGE_RED
-		Element.WATER: 
+		Element.ICE: 
 			sprite.modulate = Color.BLUE
 			explode_material.color = Color.BLUE
 		Element.PLANTS: 
@@ -55,6 +60,9 @@ func _apply_visuals():
 		Element.HOLY: 
 			sprite.modulate = Color.GOLD
 			explode_material.color = Color.GOLD
+		Element.ROCK: 
+			sprite.modulate = Color.SADDLE_BROWN
+			explode_material.color = Color.SADDLE_BROWN
 
 
 func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):

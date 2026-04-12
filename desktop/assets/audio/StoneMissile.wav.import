@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://3bahfdid1ou8"
-path="res://.godot/imported/Stone Missile.wav-d9ed5fdc58d8a6166803abe0c6263de7.sample"
+path="res://.godot/imported/StoneMissile.wav-d54e25edb87552f4d333f53019d270ab.sample"
 
 [deps]
 
-source_file="res://assets/audio/Stone Missile.wav"
-dest_files=["res://.godot/imported/Stone Missile.wav-d9ed5fdc58d8a6166803abe0c6263de7.sample"]
+source_file="res://assets/audio/StoneMissile.wav"
+dest_files=["res://.godot/imported/StoneMissile.wav-d54e25edb87552f4d333f53019d270ab.sample"]
 
 [params]
 

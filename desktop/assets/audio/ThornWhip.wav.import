@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://vgdpvqppwfbc"
-path="res://.godot/imported/Thorn whip.wav-3696c3b4341126e5bf2ed9daecb3ce37.sample"
+path="res://.godot/imported/ThornWhip.wav-bff34b3dd2127ea0484373168f7028ae.sample"
 
 [deps]
 
-source_file="res://assets/audio/Thorn whip.wav"
-dest_files=["res://.godot/imported/Thorn whip.wav-3696c3b4341126e5bf2ed9daecb3ce37.sample"]
+source_file="res://assets/audio/ThornWhip.wav"
+dest_files=["res://.godot/imported/ThornWhip.wav-bff34b3dd2127ea0484373168f7028ae.sample"]
 
 [params]
 

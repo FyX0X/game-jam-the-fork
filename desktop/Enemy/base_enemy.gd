@@ -59,9 +59,9 @@ func _on_attack_timer_timeout() -> void:
 	
 
 	var target: Player = game_manager.get_random_player()
-	target.take_damage(damage)
+	#target.take_damage(damage)
 	
-	print("enemy: ", enemy_name, " attacks player")
+	#print("enemy: ", enemy_name, " attacks player")
 	
 	# 4. Create a quick timer to swap back to idle
 	# 0.2 seconds is usually a good 'impact' duration

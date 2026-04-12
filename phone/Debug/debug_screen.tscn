@@ -4,22 +4,21 @@
 
 [node name="Control" type="Control" unique_id=1078145214]
 layout_mode = 3
-anchor_top = 0.69600004
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -7.0
-offset_top = 50.119934
-offset_right = 2.0
-offset_bottom = -62.67993
+anchor_left = 0.5
+anchor_top = 0.699
+anchor_right = 0.5
+anchor_bottom = 0.716
+offset_left = -360.0
+offset_right = 360.0
+offset_bottom = 250.51996
 grow_horizontal = 2
+grow_vertical = 0
 script = ExtResource("1_db5wg")
 
 [node name="Edgar" type="Button" parent="." unique_id=1529058497]
 layout_mode = 1
-offset_left = 15.0
-offset_top = -5.0
-offset_right = 233.0
-offset_bottom = 96.0
+offset_right = 218.0
+offset_bottom = 111.0
 text = "Edgar"
 
 [node name="Martin" type="Button" parent="." unique_id=1991153402]
@@ -29,7 +28,7 @@ anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -109.0
 offset_right = 109.0
-offset_bottom = 101.0
+offset_bottom = 111.0
 grow_horizontal = 2
 text = "Martin"
 
@@ -39,28 +38,31 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -218.0
-offset_bottom = 101.0
+offset_bottom = 111.0
 grow_horizontal = 0
 text = "Robin"
 
 [node name="Nael" type="Button" parent="." unique_id=838005013]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -717.0
-offset_top = 121.782
-offset_right = -499.0
-offset_bottom = 222.78198
-grow_horizontal = 0
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -111.0
+offset_right = 218.0
+grow_vertical = 0
 text = "Nael"
 
 [node name="Return" type="Button" parent="." unique_id=1178389406]
-layout_mode = 0
-offset_left = 524.0
-offset_top = 124.0
-offset_right = 727.0
-offset_bottom = 235.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -203.0
+offset_top = -111.0
+grow_horizontal = 0
+grow_vertical = 0
 text = "Return"
 
 [connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]

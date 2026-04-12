@@ -17,81 +17,14 @@ script = ExtResource("1_0fbet")
 
 [node name="Label" type="Label" parent="." unique_id=766626238]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.342
-anchor_right = 0.5
-anchor_bottom = 0.358
-offset_left = -61.0
-offset_top = 31.324005
-offset_right = 62.0
-offset_bottom = 42.466003
-grow_horizontal = 2
-grow_vertical = 2
-text = "Choix du joueur"
-
-[node name="Label2" type="Label" parent="." unique_id=1317998974]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.08
-anchor_right = 0.5
-anchor_bottom = 0.08
-offset_left = -63.5
-offset_right = 63.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Choix adresse IP"
-
-[node name="Control" type="Control" parent="." unique_id=269792464]
-layout_mode = 1
-anchor_left = 0.5
-anchor_top = 0.131
-anchor_right = 0.5
-anchor_bottom = 0.131
-offset_left = -357.0
-offset_right = 361.0
-offset_bottom = 40.0
-grow_horizontal = 2
-
-[node name="Edgar" type="Button" parent="Control" unique_id=1360434562]
-layout_mode = 1
-offset_right = 218.0
-offset_bottom = 101.0
-text = "Edgar"
-
-[node name="Martin" type="Button" parent="Control" unique_id=389522147]
-layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -109.0
-offset_right = 109.0
-offset_bottom = 101.0
+offset_left = -61.5
+offset_right = 61.5
+offset_bottom = 23.0
 grow_horizontal = 2
-text = "Martin"
-
-[node name="Robin" type="Button" parent="Control" unique_id=546511705]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -218.0
-offset_bottom = 101.0
-grow_horizontal = 0
-text = "Robin"
-
-[node name="Nael" type="Button" parent="Control" unique_id=1976893878]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -717.0
-offset_top = 121.782
-offset_right = -499.0
-offset_bottom = 222.78198
-grow_horizontal = 0
-text = "Nael"
+text = "Choix du joueur"
 
 [node name="Control2" type="Control" parent="." unique_id=597952732]
 layout_mode = 1
@@ -100,63 +33,111 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -352.0
-offset_top = -20.0
-offset_right = 359.0
-offset_bottom = 202.0
+offset_left = -357.0
+offset_top = -492.0
+offset_right = 354.0
+offset_bottom = -270.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Player 2" type="Button" parent="Control2" unique_id=1528804981]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.705
-offset_top = -15.5
-offset_bottom = 15.5
+anchor_top = 0.032
+anchor_right = 1.0300001
+anchor_bottom = 1.0
+offset_left = 407.0
+offset_top = -5.1040006
+offset_right = -54.33008
+offset_bottom = -45.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 50
 text = "2
 "
 
 [node name="Player 1" type="Button" parent="Control2" unique_id=2006168910]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.205
-offset_bottom = 31.0
+anchor_left = 0.5
+anchor_top = -0.14500001
+anchor_right = 1.0270001
+anchor_bottom = 0.41200003
+offset_left = -296.5
+offset_top = 37.190002
+offset_right = -409.19702
+offset_bottom = 89.535995
 grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
 text = "1"
 
-[node name="Book" type="Button" parent="." unique_id=1774785758]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -600.0
-offset_top = 824.0
-offset_right = -382.0
-offset_bottom = 925.0
-grow_horizontal = 0
-text = "Show Book"
+[node name="Control" type="Control" parent="Control2" unique_id=1177913598]
+anchors_preset = 0
+offset_left = -5.0
+offset_top = 237.0
+offset_right = 729.0
+offset_bottom = 536.0
 
-[node name="ChangeSkin" type="Button" parent="." unique_id=1858366911]
+[node name="Book" type="Button" parent="Control2/Control" unique_id=1774785758]
 layout_mode = 1
 anchors_preset = -1
-anchor_bottom = 0.018000001
-offset_left = 415.0
-offset_top = 825.0
-offset_right = 627.0
-offset_bottom = 910.596
-theme_override_font_sizes/font_size = 60
+anchor_left = 0.5
+anchor_top = 0.44000003
+anchor_right = 0.5
+anchor_bottom = 0.44000003
+offset_left = -299.0
+offset_top = -111.56001
+offset_right = -45.0
+offset_bottom = 34.439987
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 50
+text = "Show Book"
+
+[node name="ChangeSkin" type="Button" parent="Control2/Control" unique_id=1858366911]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.067
+anchor_right = 1.0
+anchor_bottom = 0.708
+offset_left = 416.0
+offset_top = -0.03299904
+offset_right = -52.0
+offset_bottom = -42.12799
+theme_override_font_sizes/font_size = 50
 text = "Skin"
 
-[connection signal="pressed" from="Control/Edgar" to="." method="_on_edgar_pressed"]
-[connection signal="pressed" from="Control/Martin" to="." method="_on_martin_pressed"]
-[connection signal="pressed" from="Control/Robin" to="." method="_on_robin_pressed"]
-[connection signal="pressed" from="Control/Nael" to="." method="_on_nael_pressed"]
+[node name="Control3" type="Control" parent="." unique_id=1665391443]
+layout_mode = 1
+anchor_top = 1.0450001
+anchor_right = 1.0220001
+anchor_bottom = 1.1830001
+offset_left = 218.0
+offset_top = -28.510132
+offset_right = -156.97205
+offset_bottom = -8.274048
+
+[node name="Debug" type="Button" parent="Control3" unique_id=1887610794]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44400004
+anchor_top = 0.20300001
+anchor_right = 0.44400004
+anchor_bottom = 0.20300001
+offset_left = -53.948013
+offset_top = 70.69299
+offset_right = 48.051987
+offset_bottom = 120.69299
+theme_override_font_sizes/font_size = 30
+text = "Debug"
+
+[node name="DebugScreen" type="Control" parent="." unique_id=1685006693]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
 [connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]
-[connection signal="pressed" from="Book" to="." method="_on_book_pressed"]
-[connection signal="pressed" from="ChangeSkin" to="." method="_on_change_skin_pressed"]
+[connection signal="pressed" from="Control2/Control/Book" to="." method="_on_book_pressed"]
+[connection signal="pressed" from="Control2/Control/ChangeSkin" to="." method="_on_change_skin_pressed"]
+[connection signal="pressed" from="Control3/Debug" to="." method="_on_debug_pressed"]

@@ -1,6 +1,6 @@
 extends Control
 
-
+@onready var debug_screen = $DebugScreen# Assure-toi que le nom correspond au noeud dans ton arbre
 var udp = PacketPeerUDP.new()
 # Replace with your PC's local IP address (e.g., "192.168.1.15")
 #var pc_ip = "10.54.140.1" #Robin
@@ -108,18 +108,6 @@ func detect_flick():
 	return ""
 
 
-func _on_edgar_pressed() -> void:
-	pc_ip = "10.54.140.52"
-
-
-func _on_martin_pressed() -> void:
-	pc_ip = "10.54.140.173"
-
-
-func _on_robin_pressed() -> void:
-	pc_ip = "10.54.140.1"
-
-
 func _on_player_1_pressed() -> void:
 	player_id = 1
 
@@ -128,13 +116,12 @@ func _on_player_2_pressed() -> void:
 	player_id = 2
 
 
-func _on_nael_pressed() -> void:
-	pc_ip = "10.54.140.58"
-
-
 func _on_book_pressed() -> void:
 	send_to_pc("TOGGLE_BOOK")
 
+func _on_debug_pressed():
+	# Au lieu de changer de scène, on rend le menu debug visible
+	debug_screen.show()
 
 func _on_change_skin_pressed() -> void:
 	send_to_pc("CHANGE_SKIN")

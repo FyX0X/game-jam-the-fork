@@ -31,7 +31,7 @@ func _ready():
 	pass
 
 func _process(delta: float) -> void:
-	$Sprite3D.rotate_z(delta * rotation_speed)
+	sprite.rotate_z(delta * rotation_speed)
 	
 # This is our "Constructor"
 func setup(p_element: Element, p_level: int):
@@ -100,7 +100,7 @@ func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
 
 func explode():
 	# 1. Hide the projectile sprite and trail so they don't look stuck
-	$Sprite3D.hide()
+	sprite.hide()
 	# $GPUParticles3D.emitting = false # Stop the trail
 	
 	# 2. Trigger the explosion visuals

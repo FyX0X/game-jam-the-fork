@@ -9,6 +9,18 @@ signal stats_changed(hp: float, mp: float)
 @export var max_mana: float = 100
 @export var mana_regen: float = 5
 @export var player_id: int = 0
+# Dans player.gd, avec les autres variables @export
+# Liste ordonnée de vos textures (assurez-vous que les chemins sont corrects)
+var wand_list: Array[Texture2D] = [
+	preload("res://assets/images/wandSimple.png"),
+	preload("res://assets/images/SphereWand.png"),
+	preload("res://assets/images/FutureWand.png"),
+	preload("res://assets/images/WandDOOM.png"),
+	preload("res://assets/images/Baguette2.png")
+]
+
+var current_wand_index: int = 0
+
 var mana: float
 var health: float
 var alive: bool
@@ -87,6 +99,15 @@ func take_damage(amount: float):
 	# $AnimationPlayer.play("hurt")
 	if health <= 0:
 		die()
+		
+func change_wand() -> void:
+	# On passe à l'index suivant
+	current_wand_index = (current_wand_index + 1) % wand_list.size()
+	
+	# On applique la nouvelle texture au Sprite3D "Wand" 
+	$Wand.texture = wand_list[current_wand_index]
+	
+	print("Nouvelle baguette équipée : ", wand_list[current_wand_index].resource_path.get_file())
 
 func die():
 	alive = false

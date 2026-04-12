@@ -61,16 +61,24 @@ func _process_and_classify() -> void:
 
 # --- SAVE FUNCTION ---
 func _save_new_template(gesture: Gesture) -> void:
+	# 1. Le nom officiel du sort (pour le cerveau $Q)
 	gesture.gesture_name = spell_name_to_record
 	
-	# Create the file path
-	var file_path = "res://gesture_templates/" + spell_name_to_record + ".tres"
+	# 2. On génère un nom de fichier unique (Fireball_1.tres, Fireball_2.tres...)
+	var base_path = "res://gesture_templates/" + spell_name_to_record
+	var file_index = 1
+	var file_path = base_path + "_" + str(file_index) + ".tres"
 	
-	# Save the resource to the disk
+	# Tant qu'un fichier avec ce nom existe, on augmente le numéro !
+	while FileAccess.file_exists(file_path):
+		file_index += 1
+		file_path = base_path + "_" + str(file_index) + ".tres"
+	
+	# 3. On sauvegarde sur le disque
 	var err = ResourceSaver.save(gesture, file_path)
 	
 	if err == OK:
-		print("✅ SUCCESS! New spell '", spell_name_to_record, "' saved at: ", file_path)
+		print("✅ SUCCESS! Variation #", file_index, " for spell '", spell_name_to_record, "' saved at: ", file_path)
 	else:
 		print("❌ ERROR: Could not save the spell. Did you create the 'gesture_templates' folder?")
 

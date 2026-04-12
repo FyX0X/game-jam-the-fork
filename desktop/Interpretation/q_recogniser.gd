@@ -43,7 +43,6 @@ func classify(candidate : Gesture) -> StringName:
 			recognized_class = template.gesture_name
 			
 	# 2. LE BOUCLIER DE SÉCURITÉ
-	print("📏 Distance mathématique calculée : ", min_distance)
 	
 	if min_distance > tolerance_maximum:
 		print("❌ Trop brouillon ! La distance (", min_distance, ") dépasse la tolérance.")

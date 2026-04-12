@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjdja1q7jedhd"]
 
 [ext_resource type="Script" uid="uid://cdhmbjpkhjquj" path="res://main.gd" id="1_ig7tw"]
-[ext_resource type="PackedScene" path="res://HUD/player_hud.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://dl7xujthtt4oc" path="res://HUD/player_hud.tscn" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cw42fp3whi1xq" path="res://BaseRoom/room_02.tscn" id="4_7mycd"]

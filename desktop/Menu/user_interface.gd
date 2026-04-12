@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE_PATH = "res://desktop/main.tscn"
+const GAME_SCENE_PATH = "res://main.tscn"
 
 # On récupère le bouton switch (assure-toi que le nom correspond)
 @onready var players_switch = $VBoxContainer/ModeMulti 

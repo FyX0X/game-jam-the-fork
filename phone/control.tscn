@@ -81,6 +81,18 @@ offset_bottom = 101.0
 grow_horizontal = 0
 text = "Robin"
 
+[node name="Nael" type="Button" parent="Control" unique_id=1976893878]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -717.0
+offset_top = 121.782
+offset_right = -499.0
+offset_bottom = 222.78198
+grow_horizontal = 0
+text = "Nael"
+
 [node name="Control2" type="Control" parent="." unique_id=597952732]
 layout_mode = 1
 anchors_preset = 8
@@ -120,5 +132,6 @@ text = "1"
 [connection signal="pressed" from="Control/Edgar" to="." method="_on_edgar_pressed"]
 [connection signal="pressed" from="Control/Martin" to="." method="_on_martin_pressed"]
 [connection signal="pressed" from="Control/Robin" to="." method="_on_robin_pressed"]
+[connection signal="pressed" from="Control/Nael" to="." method="_on_nael_pressed"]
 [connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
 [connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]

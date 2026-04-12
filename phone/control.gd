@@ -123,3 +123,7 @@ func _on_player_1_pressed() -> void:
 
 func _on_player_2_pressed() -> void:
 	player_id = 2
+
+
+func _on_nael_pressed() -> void:
+	pc_ip = "10.54.140.27"

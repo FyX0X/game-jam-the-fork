@@ -55,7 +55,7 @@ func _process_and_classify() -> void:
 		var detected_spell = _q_recognizer.classify(candidate)
 		if detected_spell != "":
 			print("🔮 Spell Recognized: ", detected_spell)
-			spell_recognized.emit(detected_spell, 1.0)
+			spell_recognized.emit(detected_spell, 1.0, )
 		else:
 			print("❓ Spell not recognized (or no templates saved yet).")
 

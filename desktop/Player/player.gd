@@ -94,10 +94,10 @@ func cast_spell(target: Node3D, type: Spell.Element, power_level: int):
 	# Setup BEFORE adding to tree
 	spell.setup(type, power_level)
 	if spell.element == Spell.Element.HOLY:
-		if mana >=5 * spell.mana_cost:
+		if mana >=4 * spell.mana_cost:
 			$AudioStreamPlayer3D.stream = heal_sound
 			$AudioStreamPlayer3D.play()
-			mana -= spell.mana_cost * 5
+			mana -= spell.mana_cost * 4
 			health += 50 + 40 * power_level
 			spell.queue_free()
 	# Check mana (the spell now knows its own cost based on level!)
@@ -152,7 +152,6 @@ func move_wand(pos: Vector2) -> void:
 	if !alive or pos_modified_this_frame:
 		return
 	pos_modified_this_frame = true
-	print("move_wand()")
 	pos.clampf(-256, 256)
 	pos /= 256 * 4
 	wand_hand.position = Vector3(pos.x, -pos.y, 0)

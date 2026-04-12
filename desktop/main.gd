@@ -11,6 +11,8 @@ var active_players = []
 var current_room_node: BaseRoom = null
 var current_room_index: int = 0
 
+var player_alive = Global.nb_joueurs
+
 # Dictionary mapping spell name to its stats
 var spell_data: Dictionary = {
 	"Fireball": {
@@ -132,4 +134,6 @@ func _on_room_cleared() -> void:
 	print("_on_room_cleared: You Won.")
 
 func on_player_death():
-	return
+	player_alive -= 1
+	if player_alive <= 0:
+		get_tree().change_scene_to_file("res://DeathMenu/death_menu.tscn")

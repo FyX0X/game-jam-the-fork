@@ -11,20 +11,37 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yl3eb")
 
-[node name="Resart" type="Button" parent="." unique_id=1871309740]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1602143876]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -140.5
+offset_right = 190.0
+offset_bottom = 140.5
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ModeMulti" type="CheckButton" parent="." unique_id=1054324170]
-layout_mode = 0
-offset_right = 44.0
-offset_bottom = 24.0
+[node name="Resart" type="Button" parent="VBoxContainer" unique_id=1871309740]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Restart
+"
 
-[node name="Quit" type="Button" parent="." unique_id=1169114131]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+[node name="ModeMulti" type="CheckButton" parent="VBoxContainer" unique_id=1054324170]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Mutliplayer
+"
 
-[connection signal="pressed" from="Resart" to="." method="_on_resart_pressed"]
-[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1169114131]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Quit
+"
+
+[connection signal="pressed" from="VBoxContainer/Resart" to="." method="_on_resart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

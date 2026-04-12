@@ -101,6 +101,7 @@ func die():
 func toggle_small_book() -> void:
 	if !alive:
 		return
-	hud.toggle_book_hud()
-	$Book.position.y = -0.5 if book_held else 0
 	book_held = !book_held
+	hud.toggle_book_hud()
+	$Book.position.y = 0 if book_held else -0.5
+	$SpellDrawing.visible = !book_held

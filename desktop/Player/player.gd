@@ -26,6 +26,8 @@ var health: float
 var alive: bool
 var book_held: bool = false
 
+var pos_modified_this_frame: bool = false
+
 
 # This will store the reference to your Main script
 var game_manager: GameManager = null
@@ -65,6 +67,8 @@ func _process(delta: float) -> void:
 	
 	if (Input.is_action_just_pressed("hurt_player_debug")):
 		take_damage(100)
+	
+	pos_modified_this_frame = false
 
 func cast_spell(target: Node3D, type: Spell.Element, power_level: int):
 
@@ -136,8 +140,10 @@ func toggle_small_book() -> void:
 	$SpellDrawing.visible = !book_held
 
 func move_wand(pos: Vector2) -> void:
-	if !alive:
+	if !alive or pos_modified_this_frame:
 		return
+	pos_modified_this_frame = true
+	print("move_wand()")
 	pos.clampf(-256, 256)
 	pos /= 256 * 4
 	wand_hand.position = Vector3(pos.x, -pos.y, 0)

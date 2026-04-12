@@ -44,6 +44,8 @@ var hud: PlayerHUD = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if Global.is_pvp_mode:
+		max_health /= 5.0/2.0
 	health = max_health
 	mana = max_mana
 	alive = true

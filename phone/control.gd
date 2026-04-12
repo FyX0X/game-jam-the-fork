@@ -126,4 +126,8 @@ func _on_player_2_pressed() -> void:
 
 
 func _on_nael_pressed() -> void:
-	pc_ip = "10.54.140.27"
+	pc_ip = "10.54.140.58"
+
+
+func _on_book_pressed() -> void:
+	send_to_pc(str(player_id) + ":" + "TOGGLE_BOOK")

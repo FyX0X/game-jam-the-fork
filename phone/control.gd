@@ -16,6 +16,7 @@ var linear_threshold = 10
 var stop_delay = 0.3
 var sensitivity = 3
 var points = []
+var player_id = 1
 
 func _ready():
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
@@ -78,14 +79,15 @@ func get_air_coordinates() -> Vector2:
 	return last_p + (direction * sensitivity * speed_multiplier)
 	"""
 func send_to_pc(data):
-	var msg = ""
-	
+	var content = ""
 	if data is Vector2:
-		# Format: "X,Y"
-		msg = str(data.x) + "," + str(data.y)
+		content = str(data.x) + "," + str(data.y)
 	else:
-		msg = str(data)
+		content = str(data)
 
+	# Formatage avec ID pour le multi-joueur (ex: "0:SPELL_BEGIN")
+	var msg = str(player_id) + ":" + content
+	
 	var bytes = msg.to_utf8_buffer()
 	udp.set_dest_address(pc_ip, port)
 	udp.put_packet(bytes)
@@ -113,3 +115,11 @@ func _on_martin_pressed() -> void:
 
 func _on_robin_pressed() -> void:
 	pc_ip = "10.54.140.1"
+
+
+func _on_player_1_pressed() -> void:
+	player_id = 1
+
+
+func _on_player_2_pressed() -> void:
+	player_id = 2

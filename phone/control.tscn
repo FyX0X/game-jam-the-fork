@@ -20,13 +20,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -58.5
-offset_top = -11.5
-offset_right = 58.5
-offset_bottom = 11.5
+offset_left = -318.0
+offset_top = 181.0
+offset_right = -195.0
+offset_bottom = 204.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Je suis du texte"
+text = "Choix du joueur"
 
 [node name="Edgar" type="Button" parent="." unique_id=1360434562]
 layout_mode = 0
@@ -52,6 +52,25 @@ offset_right = 957.0
 offset_bottom = 192.0
 text = "Martin"
 
+[node name="Player 1" type="Button" parent="." unique_id=2006168910]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 468.0
+offset_right = 221.0
+offset_bottom = 571.0
+text = "1"
+
+[node name="Player 2" type="Button" parent="." unique_id=1528804981]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 468.0
+offset_right = 532.0
+offset_bottom = 571.0
+text = "2
+"
+
 [connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]
 [connection signal="pressed" from="Martin" to="." method="_on_martin_pressed"]
 [connection signal="pressed" from="Robin" to="." method="_on_robin_pressed"]
+[connection signal="pressed" from="Player 1" to="." method="_on_player_1_pressed"]
+[connection signal="pressed" from="Player 2" to="." method="_on_player_2_pressed"]

@@ -18,19 +18,21 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	while udp.get_available_packet_count() > 0:
 		var packet = udp.get_packet()
-		var message = packet.get_string_from_utf8()
+		var raw_message = packet.get_string_from_utf8()
+
+		# Séparation de l'ID et du contenu
+		var parts = raw_message.split(":")
+		if parts.size() < 2: continue
+		
+		var p_id = parts[0].to_int()
+		var message = parts[1]
 
 		if message == "SPELL_BEGIN":
-			spell_started.emit()
-			
+			spell_started.emit(p_id)
 		elif message == "SPELL_END":
-			spell_ended.emit()
-			
+			spell_ended.emit(p_id)
 		elif message.contains(","):
-			var parts = message.split(",")
-			
-			if parts.size() == 2:
-				var x = parts[0].to_float()
-				var y = parts[1].to_float()
-				
-				point_received.emit(Vector2(x, y))
+			var decoupage = message.split(",")
+			if decoupage.size() == 2:
+				var pos = Vector2(decoupage[0].to_float(), decoupage[1].to_float())
+				point_received.emit(p_id, pos)

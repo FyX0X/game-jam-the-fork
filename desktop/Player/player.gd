@@ -31,6 +31,7 @@ var book_held: bool = false
 var game_manager: GameManager = null
 var hud: PlayerHUD = null
 
+@onready var wand_hand: Node3D = $WandHand
 
 
 # Called when the node enters the scene tree for the first time.
@@ -133,3 +134,10 @@ func toggle_small_book() -> void:
 	hud.toggle_book_hud()
 	$Book.position.y = 0 if book_held else -0.5
 	$SpellDrawing.visible = !book_held
+
+func move_wand(pos: Vector2) -> void:
+	if !alive:
+		return
+	pos.clampf(-256, 256)
+	pos /= 256 * 4
+	wand_hand.position = Vector3(pos.x, -pos.y, 0)

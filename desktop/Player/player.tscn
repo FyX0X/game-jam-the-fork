@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://r6mapf0operp" path="res://Spell/spell.tscn" id="2_gwnis"]
 [ext_resource type="Script" uid="uid://bgmrrmtqxkip1" path="res://Interpretation/interpretation.gd" id="3_btcbx"]
 [ext_resource type="Texture2D" uid="uid://cnfghx0rmoibc" path="res://assets/images/wandSimple.png" id="3_gwnis"]
-[ext_resource type="Texture2D" uid="uid://csyttocm36ufd" path="res://assets/images/holy.png" id="4_k53q1"]
+[ext_resource type="Texture2D" uid="uid://qkcmxbh2uxbm" path="res://assets/images/grimoire.png" id="4_fhl08"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_4ntmi"]
 viewport_path = NodePath("SpellDrawing/SpellDrawingViewport")
@@ -23,7 +23,7 @@ texture = ExtResource("3_gwnis")
 [node name="Book" type="Sprite3D" parent="." unique_id=233162541]
 transform = Transform3D(0.9848077, 0.07338689, -0.15737869, 0, 0.90630776, 0.42261827, 0.17364818, -0.41619775, 0.8925389, 0.25, -0.5, 0)
 pixel_size = 0.003
-texture = ExtResource("4_k53q1")
+texture = ExtResource("4_fhl08")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919647886]
 

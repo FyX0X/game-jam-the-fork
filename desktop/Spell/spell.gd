@@ -71,7 +71,7 @@ func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
 	# Create a smooth movement to the enemy
 	var tween = create_tween()
 	# Move to enemy position over 0.5 seconds
-	tween.tween_property(self, "global_position", target_enemy.global_position, 0.5)
+	tween.tween_property(self, "global_position", target_enemy.global_position + Vector3(0, 1.2, 0), 0.5)
 	
 	# When the movement finishes, hit the enemy and disappear
 	tween.finished.connect(func():

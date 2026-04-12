@@ -13,6 +13,7 @@ viewport_path = NodePath("SpellDrawing/SpellDrawingViewport")
 script = ExtResource("1_l8h54")
 spell_scene = ExtResource("2_gwnis")
 max_health = 500.0
+mana_regen = 50.0
 metadata/_edit_group_ = true
 
 [node name="WandHand" type="Node3D" parent="." unique_id=1530964041]

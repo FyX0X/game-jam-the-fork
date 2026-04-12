@@ -41,6 +41,7 @@ func _process(_delta: float) -> void:
 		elif message == "TOGGLE_BOOK":
 			toggle_book.emit(p_id)
 		elif message == "CHANGE_SKIN":
+			print("Change skin received")
 			change_skin.emit(p_id)
 	
 	if Input.is_action_just_pressed("p1_book"):

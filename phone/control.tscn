@@ -131,7 +131,7 @@ text = "1"
 
 [node name="Book" type="Button" parent="." unique_id=1774785758]
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = -1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -600.0
@@ -144,11 +144,14 @@ text = "Show Book"
 [node name="ChangeSkin" type="Button" parent="." unique_id=1858366911]
 layout_mode = 1
 anchors_preset = -1
-anchor_bottom = 0.018000001
-offset_left = 415.0
-offset_top = 825.0
-offset_right = 627.0
-offset_bottom = 910.596
+anchor_left = 1.0
+anchor_top = 0.847
+anchor_right = 1.0
+anchor_bottom = 0.858
+offset_left = -212.0
+offset_top = -91.0
+grow_horizontal = 0
+grow_vertical = 0
 theme_override_font_sizes/font_size = 60
 text = "Skin"
 

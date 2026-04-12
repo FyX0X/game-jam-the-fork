@@ -129,11 +129,10 @@ func _on_room_cleared() -> void:
 	if next_index < room_list.size():
 		load_room(next_index)
 		return
-	
-	# TODO end of game.
 	print("_on_room_cleared: You Won.")
+	get_tree().change_scene_to_file("res://EndMenu/win_menu.tscn")
 
 func on_player_death():
 	player_alive -= 1
 	if player_alive <= 0:
-		get_tree().change_scene_to_file("res://DeathMenu/death_menu.tscn")
+		get_tree().change_scene_to_file("res://EndMenu/death_menu.tscn")

@@ -57,3 +57,7 @@ func _on_spell_ended(p_id: int) -> void:
 		return
 		
 	print("Joueur ", p_id, " : Dessin terminé ! Points : ", trace.get_point_count())
+	
+	await get_tree().create_timer(0.5).timeout
+	
+	trace.clear_points()

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ddvv32m206oas"]
 
+[ext_resource type="Script" uid="uid://ckjwvep3bo8h3" path="res://BaseRoom/wall_default.gd" id="1_mqltn"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_038u0"]
 size = Vector3(10, 10, 1)
 
@@ -7,6 +9,7 @@ size = Vector3(10, 10, 1)
 size = Vector3(10, 10, 1)
 
 [node name="WallDefault" type="StaticBody3D" unique_id=2115023094]
+script = ExtResource("1_mqltn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1613038557]
 shape = SubResource("BoxShape3D_038u0")

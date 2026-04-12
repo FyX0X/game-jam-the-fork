@@ -9,7 +9,8 @@ signal spell_recognized(spell_name: String, accuracy_score: float)
 @export var spell_name_to_record : String = "Fireball"
 # ----------------------
 
-var _current_stroke_raw : Array[Vector3] = []
+var _current_stroke_raw_p1 : Array[Vector3] = []
+var _current_stroke_raw_p2 : Array[Vector3] = []
 var _q_recognizer : QRecognizer
 
 func _ready() -> void:
@@ -20,21 +21,34 @@ func _ready() -> void:
 	Detection.point_received.connect(_on_point_received)
 	Detection.spell_ended.connect(_on_spell_ended)
 
-func _on_spell_started() -> void:
-	_current_stroke_raw.clear()
+func _on_spell_started(p_id) -> void:
+	match p_id:
+		1:
+			_current_stroke_raw_p1.clear()
+		2:
+			_current_stroke_raw_p2.clear()
 
-func _on_point_received(raw_position: Vector2) -> void:
-	_current_stroke_raw.append(Vector3(raw_position.x, raw_position.y, 0.0))
+func _on_point_received(p_id: int, raw_position: Vector2) -> void:
+	var point = Vector3(raw_position.x, raw_position.y, 0.0)
+	match p_id:
+		1: _current_stroke_raw_p1.append(point)
+		2: _current_stroke_raw_p2.append(point)
 
-func _on_spell_ended() -> void:
-	if _current_stroke_raw.size() < 10:
-		print("❌ Stroke too short.")
+func _on_spell_ended(p_id: int) -> void:
+	# On récupère le bon tableau selon le joueur
+	var stroke : Array[Vector3] = []
+	if p_id == 1: stroke = _current_stroke_raw_p1
+	elif p_id == 2: stroke = _current_stroke_raw_p2
+	
+	if stroke.size() < 10:
+		print("❌ Stroke too short for player ", p_id)
 		return
 		
-	_process_and_classify()
+	_process_and_classify(p_id, stroke)
 
-func _process_and_classify() -> void:
-	var points_normalized = _resample(_current_stroke_raw, QRecognizer.SAMPLING_RES)
+func _process_and_classify(p_id: int, stroke_data: Array[Vector3]) -> void:
+	# On utilise stroke_data au lieu de l'ancienne variable générique
+	var points_normalized = _resample(stroke_data, QRecognizer.SAMPLING_RES)
 	points_normalized = _scale(points_normalized)
 	points_normalized = _translate(points_normalized, _get_centroid(points_normalized))
 	
@@ -46,18 +60,16 @@ func _process_and_classify() -> void:
 	candidate.points_int = points_int
 	candidate.lut = custom_lut
 	
-	# ==========================================
-	# MAGIC HAPPENS HERE: RECORD OR RECOGNIZE ?
-	# ==========================================
 	if is_recording:
 		_save_new_template(candidate)
 	else:
 		var detected_spell = _q_recognizer.classify(candidate)
 		if detected_spell != "":
-			print("🔮 Spell Recognized: ", detected_spell)
-			spell_recognized.emit(detected_spell, 1.0, )
+			print("🔮 Player ", p_id, " casted: ", detected_spell)
+			# On émet le signal avec l'ID du joueur
+			spell_recognized.emit(p_id, detected_spell, 1.0)
 		else:
-			print("❓ Spell not recognized (or no templates saved yet).")
+			print("❓ Spell not recognized for player ", p_id)
 
 # --- SAVE FUNCTION ---
 func _save_new_template(gesture: Gesture) -> void:
@@ -157,5 +169,3 @@ func _get_centroid(points: Array[Vector3]) -> Vector3:
 	var cx = 0.0; var cy = 0.0
 	for p in points: cx += p.x; cy += p.y
 	return Vector3(cx / points.size(), cy / points.size(), 0.0)
-
-	

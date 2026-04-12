@@ -19,3 +19,9 @@ func _on_mode_multi_toggled(toggled_on: bool) -> void:
 	else:
 		Global.nb_joueurs = 1
 		print("Bouton désactivé : Mode Solo")
+
+
+func _on_v_1_pressed() -> void:
+	Global.nb_joueurs = 2
+	Global.is_pvp_mode = true
+	get_tree().change_scene_to_file("res://main.tscn")

@@ -48,6 +48,12 @@ theme_override_font_sizes/font_size = 60
 text = "Quit
 "
 
+[node name="1V1" type="Button" parent="VBoxContainer" unique_id=847186175]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "1V1
+"
+
 [connection signal="pressed" from="VBoxContainer/Resart" to="." method="_on_resart_pressed"]
 [connection signal="toggled" from="VBoxContainer/ModeMulti" to="." method="_on_mode_multi_toggled"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -56,9 +56,12 @@ func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 	
 	# Setup BEFORE adding to tree
 	spell.setup(type, power_level)
-	
+	if spell.element == Spell.Element.HOLY and mana >= spell.mana_cost:
+		mana -= spell.mana_cost
+		health += 20 + 20 * power_level
+		
 	# Check mana (the spell now knows its own cost based on level!)
-	if mana >= spell.mana_cost:
+	elif mana >= spell.mana_cost:
 		mana -= spell.mana_cost
 		get_tree().root.add_child(spell)
 		spell.start_projectile(global_position, target)

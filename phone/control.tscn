@@ -110,36 +110,36 @@ text = "Skin"
 
 [node name="Control3" type="Control" parent="." unique_id=1665391443]
 layout_mode = 1
-anchor_top = 1.0450001
-anchor_right = 1.0220001
-anchor_bottom = 1.1830001
-offset_left = 218.0
-offset_top = -28.510132
-offset_right = -156.97205
-offset_bottom = -8.274048
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -20.236084
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="Debug" type="Button" parent="Control3" unique_id=1887610794]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.44400004
-anchor_top = 0.20300001
-anchor_right = 0.44400004
-anchor_bottom = 0.20300001
-offset_left = -53.948013
-offset_top = 70.69299
-offset_right = 48.051987
-offset_bottom = 120.69299
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -50.0
+offset_right = 51.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_font_sizes/font_size = 30
 text = "Debug"
 
 [node name="DebugScreen" parent="." unique_id=1078145214 instance=ExtResource("2_62e2m")]
-visible = false
 layout_mode = 1
 anchor_left = 0.063
 anchor_top = 0.5
 anchor_bottom = 0.76600003
 offset_left = -45.738
-offset_right = 0.0
 offset_bottom = 0.25195313
 grow_vertical = 2
 

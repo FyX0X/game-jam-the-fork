@@ -59,12 +59,14 @@ func _on_attack_timer_timeout() -> void:
 	
 
 	var target: Player = game_manager.get_random_player()
-	#target.take_damage(damage)
+	target.take_damage(damage)
 	
 	#print("enemy: ", enemy_name, " attacks player")
 	
 	# 4. Create a quick timer to swap back to idle
 	# 0.2 seconds is usually a good 'impact' duration
+	if get_tree() == null:
+		return
 	await get_tree().create_timer(0.2).timeout
 	
 	# 5. Change back to Idle Texture

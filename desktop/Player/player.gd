@@ -68,7 +68,7 @@ func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 
 func take_damage(amount: float):
 	health -= amount
-	$AnimationPlayer.play("Hurt")
+	# $AnimationPlayer.play("hurt")
 	if health <= 0:
 		die()
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dj3jaw1p1bxow" path="res://BaseRoom/base_room.gd" id="1_7a0y7"]
 [ext_resource type="PackedScene" uid="uid://ddvv32m206oas" path="res://BaseRoom/wall_default.tscn" id="1_hkqi0"]
-[ext_resource type="Texture2D" uid="uid://d2lip83tovqmd" path="res://assets/images/MurMartin.png" id="3_iv5fm"]
+[ext_resource type="Texture2D" uid="uid://cab88eo61leck" path="res://assets/images/MurMartin2.png" id="3_iv5fm"]
 [ext_resource type="Texture2D" uid="uid://b6fikc71lrp1e" path="res://assets/images/sol.png" id="5_bcgfy"]
 [ext_resource type="Texture2D" uid="uid://k4m0kdsgrrne" path="res://assets/images/PorteSeul.png" id="6_q77xy"]
 

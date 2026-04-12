@@ -4,6 +4,7 @@ extends Node
 signal spell_started()
 signal point_received(raw_position: Vector2)
 signal spell_ended()
+signal toggle_book(p_id:int)
 
 var udp := PacketPeerUDP.new()
 var port := 8080
@@ -36,3 +37,5 @@ func _process(_delta: float) -> void:
 			if decoupage.size() == 2:
 				var pos = Vector2(decoupage[0].to_float(), decoupage[1].to_float())
 				point_received.emit(p_id, pos)
+		elif message == "TOGGLE_BOOK":
+			toggle_book.emit(p_id)

@@ -3,17 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b377n7yor4x67"
-path.s3tc="res://.godot/imported/FabLEsprit.png-53eee83aee2e41d76e0ae9de58699224.s3tc.ctex"
 path.etc2="res://.godot/imported/FabLEsprit.png-53eee83aee2e41d76e0ae9de58699224.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/FabLEsprit.png"
-dest_files=["res://.godot/imported/FabLEsprit.png-53eee83aee2e41d76e0ae9de58699224.s3tc.ctex", "res://.godot/imported/FabLEsprit.png-53eee83aee2e41d76e0ae9de58699224.etc2.ctex"]
+dest_files=["res://.godot/imported/FabLEsprit.png-53eee83aee2e41d76e0ae9de58699224.etc2.ctex"]
 
 [params]
 

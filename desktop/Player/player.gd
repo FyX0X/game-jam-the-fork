@@ -36,8 +36,8 @@ func _process(delta: float) -> void:
 	if !alive:
 		return
 	
-	health += health_regen * delta
-	mana += mana_regen * delta
+	health = clampf(health + health_regen * delta, 0, max_health)
+	mana = clampf(mana + mana_regen * delta, 0, max_mana)
 	stats_changed.emit(health, mana)
 	
 	for level in range(1, 4):

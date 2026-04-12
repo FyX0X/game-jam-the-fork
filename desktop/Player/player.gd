@@ -12,10 +12,12 @@ signal stats_changed(hp: float, mp: float)
 var mana: float
 var health: float
 var alive: bool
+var book_held: bool = false
 
 
 # This will store the reference to your Main script
 var game_manager: GameManager = null
+var hud: PlayerHUD = null
 
 
 
@@ -51,6 +53,12 @@ func _process(delta: float) -> void:
 		take_damage(100)
 
 func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
+
+	if book_held:
+		print("book is held, cannot cast spell!")
+		return
+
+	var heal_sound = preload("res://assets/audio/Heal.wav")
 	if !is_instance_valid(target):
 		print("cast_spell: aborting target was null")
 		return
@@ -60,9 +68,11 @@ func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 	# Setup BEFORE adding to tree
 	spell.setup(type, power_level)
 	if spell.element == Spell.Element.HOLY and mana >= spell.mana_cost:
+		$AudioStreamPlayer3D.stream = heal_sound
+		$AudioStreamPlayer3D.play()
 		mana -= spell.mana_cost
 		health += 20 + 20 * power_level
-		
+		spell.queue_free()
 	# Check mana (the spell now knows its own cost based on level!)
 	elif mana >= spell.mana_cost:
 		mana -= spell.mana_cost
@@ -83,5 +93,15 @@ func die():
 	health = 0
 	mana = 0
 	stats_changed.emit(health, mana)
+	if (book_held):
+		toggle_small_book()
 	hide()
 	game_manager.on_player_death()
+
+func toggle_small_book() -> void:
+	if !alive:
+		return
+	book_held = !book_held
+	hud.toggle_book_hud()
+	$Book.position.y = 0 if book_held else -0.5
+	$SpellDrawing.visible = !book_held

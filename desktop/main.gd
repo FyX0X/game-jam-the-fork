@@ -40,6 +40,7 @@ var spell_data: Dictionary = {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$Interpretation.spell_recognized.connect(process_spell_signal)
+	Detection.toggle_book.connect(toggle_player_book_hud)
 	
 	# Give the players a direct link to this script
 	player1.game_manager = self
@@ -86,6 +87,7 @@ func setup_ui():
 		hud.setup(p.player_id, p.max_health, p.max_mana)
 		hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.stats_changed.connect(hud.update_ui)
+		p.hud = hud
 
 func load_room(index: int):
 	# 1. Clean up the old room
@@ -136,3 +138,10 @@ func on_player_death():
 	player_alive -= 1
 	if player_alive <= 0:
 		get_tree().change_scene_to_file("res://EndMenu/death_menu.tscn")
+		
+
+func toggle_player_book_hud(player_index: int) -> void:
+	# Check if the player exists in the container
+	var player: Player = player1 if player_index == 1 else player2
+	if active_players.has(player):
+		player.toggle_small_book()

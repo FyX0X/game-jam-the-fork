@@ -1,7 +1,6 @@
 extends Node
 class_name GameManager
 
-@export var two_player_mode: bool = true
 @onready var player1: Player = $Player1
 @onready var player2: Player = $Player2
 @onready var player_hud_container = $HUD/MarginContainer/HBoxContainer
@@ -131,3 +130,6 @@ func _on_room_cleared() -> void:
 	
 	# TODO end of game.
 	print("_on_room_cleared: You Won.")
+
+func on_player_death():
+	return

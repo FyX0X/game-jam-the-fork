@@ -7,70 +7,118 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_right = 16.0
+offset_left = -5.0
+offset_top = 2.0
+offset_right = 1.0
+offset_bottom = -200.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0fbet")
 
 [node name="Label" type="Label" parent="." unique_id=766626238]
 layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.353
+anchor_right = 0.5
+anchor_bottom = 0.358
+offset_left = -61.5
+offset_top = -11.5
+offset_right = 61.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Choix du joueur"
+
+[node name="Label2" type="Label" parent="." unique_id=1317998974]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.08
+anchor_right = 0.5
+anchor_bottom = 0.08
+offset_left = -63.5
+offset_right = 63.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Choix adresse IP"
+
+[node name="Control" type="Control" parent="." unique_id=269792464]
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.131
+anchor_right = 0.5
+anchor_bottom = 0.131
+offset_left = -357.0
+offset_right = 361.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Edgar" type="Button" parent="Control" unique_id=1360434562]
+layout_mode = 1
+offset_right = 218.0
+offset_bottom = 101.0
+text = "Edgar"
+
+[node name="Martin" type="Button" parent="Control" unique_id=389522147]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -109.0
+offset_right = 109.0
+offset_bottom = 101.0
+grow_horizontal = 2
+text = "Martin"
+
+[node name="Robin" type="Button" parent="Control" unique_id=546511705]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -218.0
+offset_bottom = 101.0
+grow_horizontal = 0
+text = "Robin"
+
+[node name="Control2" type="Control" parent="." unique_id=597952732]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -318.0
-offset_top = 181.0
-offset_right = -195.0
-offset_bottom = 204.0
+offset_left = -352.0
+offset_top = -20.0
+offset_right = 359.0
+offset_bottom = 202.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Choix du joueur"
 
-[node name="Edgar" type="Button" parent="." unique_id=1360434562]
-layout_mode = 0
-offset_left = 102.0
-offset_top = 97.0
-offset_right = 320.0
-offset_bottom = 198.0
-text = "Edgar"
-
-[node name="Martin" type="Button" parent="." unique_id=389522147]
-layout_mode = 0
-offset_left = 411.0
-offset_top = 89.0
-offset_right = 629.0
-offset_bottom = 190.0
-text = "Robin"
-
-[node name="Robin" type="Button" parent="." unique_id=546511705]
-layout_mode = 0
-offset_left = 739.0
-offset_top = 91.0
-offset_right = 957.0
-offset_bottom = 192.0
-text = "Martin"
-
-[node name="Player 1" type="Button" parent="." unique_id=2006168910]
-layout_mode = 0
-offset_left = 99.0
-offset_top = 468.0
-offset_right = 221.0
-offset_bottom = 571.0
-text = "1"
-
-[node name="Player 2" type="Button" parent="." unique_id=1528804981]
-layout_mode = 0
-offset_left = 410.0
-offset_top = 468.0
-offset_right = 532.0
-offset_bottom = 571.0
+[node name="Player 2" type="Button" parent="Control2" unique_id=1528804981]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.705
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "2
 "
 
-[connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]
-[connection signal="pressed" from="Martin" to="." method="_on_martin_pressed"]
-[connection signal="pressed" from="Robin" to="." method="_on_robin_pressed"]
-[connection signal="pressed" from="Player 1" to="." method="_on_player_1_pressed"]
-[connection signal="pressed" from="Player 2" to="." method="_on_player_2_pressed"]
+[node name="Player 1" type="Button" parent="Control2" unique_id=2006168910]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.205
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "1"
+
+[connection signal="pressed" from="Control/Edgar" to="." method="_on_edgar_pressed"]
+[connection signal="pressed" from="Control/Martin" to="." method="_on_martin_pressed"]
+[connection signal="pressed" from="Control/Robin" to="." method="_on_robin_pressed"]
+[connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
+[connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]

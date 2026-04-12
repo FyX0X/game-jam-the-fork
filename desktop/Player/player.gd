@@ -78,3 +78,4 @@ func die():
 	mana = 0
 	stats_changed.emit(health, mana)
 	hide()
+	game_manager.on_player_death()

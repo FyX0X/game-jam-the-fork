@@ -40,9 +40,9 @@ func setup(p_element: Element, p_level: int):
 	
 	# --- SCALING LOGIC ---
 	# Base damage 10, +10 per level
-	damage = 20 + (level * 15)
+	damage = 25 + (level * 15)
 	# Base cost 5, +5 per level
-	mana_cost = 5 + (level * 5)
+	mana_cost = 20 + (level * 10)
 	
 	# Apply visuals based on element (Textures or Colors)
 	# (We use a call_deferred or check for 'is_node_ready' 

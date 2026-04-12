@@ -70,8 +70,8 @@ func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 	if spell.element == Spell.Element.HOLY and mana >= spell.mana_cost:
 		$AudioStreamPlayer3D.stream = heal_sound
 		$AudioStreamPlayer3D.play()
-		mana -= spell.mana_cost
-		health += 20 + 20 * power_level
+		mana -= spell.mana_cost * 6
+		health += 50 + 40 * power_level
 		spell.queue_free()
 	# Check mana (the spell now knows its own cost based on level!)
 	elif mana >= spell.mana_cost:

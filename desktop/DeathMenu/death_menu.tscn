@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b5gugunvrmoqo"]
+
+[ext_resource type="Script" uid="uid://nebvvkxvwt8w" path="res://DeathMenu/death_menu.gd" id="1_yl3eb"]
+
+[node name="DeathMenu" type="Control" unique_id=562659109]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yl3eb")
+
+[node name="Resart" type="Button" parent="." unique_id=1871309740]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="ModeMulti" type="CheckButton" parent="." unique_id=1054324170]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 24.0
+
+[node name="Quit" type="Button" parent="." unique_id=1169114131]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="Resart" to="." method="_on_resart_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

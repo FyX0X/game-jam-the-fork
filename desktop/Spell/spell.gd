@@ -1,6 +1,14 @@
 extends Node3D
 class_name Spell
 
+var element_sounds = {
+	Element.FIRE: preload("res://assets/audio/Fireball.wav"),
+	Element.ICE: preload("res://assets/audio/Freeze.wav"),
+	Element.PLANTS: preload("res://assets/audio/ThornWhip.wav"),
+	Element.HOLY: preload("res://assets/audio/Heal.wav"),
+	Element.ROCK: preload("res://assets/audio/StoneMissile.wav"),
+	Element.NEUTRAL: preload("res://assets/audio/SparkleSound.wav")
+}
 enum Element {
 	NEUTRAL,
 	FIRE,
@@ -46,7 +54,10 @@ func _apply_visuals():
 	# Wait until the node is in the scene tree so @onready vars work
 	if not is_node_ready(): await ready
 	var explode_material = $ExplosionParticles.process_material as ParticleProcessMaterial
-
+	
+	if element_sounds.has(element):
+		$AudioStreamPlayer3D.stream = element_sounds[element]
+		
 	match element:
 		Element.FIRE: 
 			sprite.modulate = Color.RED
@@ -67,6 +78,9 @@ func _apply_visuals():
 
 func start_projectile(start_pos: Vector3, target_enemy: BaseEnemy):
 	global_position = start_pos
+	
+	# 3. Play sound (optional)
+	$AudioStreamPlayer3D.play()
 	
 	# Create a smooth movement to the enemy
 	var tween = create_tween()
@@ -93,8 +107,8 @@ func explode():
 	var explosion = $ExplosionParticles
 	explosion.emitting = true
 	
-	# 3. Play sound (optional)
-	$AudioStreamPlayer3D.play()
+
+	
 	
 	# 4. Wait for the particles to finish before deleting the spell
 	# This ensures the "smoke" doesn't vanish instantly

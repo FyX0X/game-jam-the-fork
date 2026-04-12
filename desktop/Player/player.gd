@@ -51,6 +51,7 @@ func _process(delta: float) -> void:
 		take_damage(100)
 
 func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
+	var heal_sound = preload("res://assets/audio/Heal.wav")
 	if !is_instance_valid(target):
 		print("cast_spell: aborting target was null")
 		return
@@ -60,9 +61,11 @@ func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
 	# Setup BEFORE adding to tree
 	spell.setup(type, power_level)
 	if spell.element == Spell.Element.HOLY and mana >= spell.mana_cost:
+		$AudioStreamPlayer3D.stream = heal_sound
+		$AudioStreamPlayer3D.play()
 		mana -= spell.mana_cost
 		health += 20 + 20 * power_level
-		
+		spell.queue_free()
 	# Check mana (the spell now knows its own cost based on level!)
 	elif mana >= spell.mana_cost:
 		mana -= spell.mana_cost

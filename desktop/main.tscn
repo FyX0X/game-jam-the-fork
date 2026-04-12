@@ -5,13 +5,16 @@
 [ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cw42fp3whi1xq" path="res://BaseRoom/room_02.tscn" id="4_7mycd"]
+[ext_resource type="PackedScene" uid="uid://cv0ubdfabkoqy" path="res://BaseRoom/room_03.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://ct76uu6e2svar" path="res://BaseRoom/room_01.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://yjctq5vythn6" path="res://BaseRoom/room_04.tscn" id="6_efxa6"]
 [ext_resource type="PackedScene" uid="uid://ntfeowhfpc7y" path="res://Interpretation/interpretation.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://cbux6p15g0ic7" path="res://BaseRoom/room_05.tscn" id="7_dg77c"]
 
 [node name="Main" type="Node" unique_id=1401410219]
 script = ExtResource("1_ig7tw")
 hud_scene = ExtResource("2_7mycd")
-room_list = Array[PackedScene]([ExtResource("5_7mycd"), ExtResource("4_7mycd")])
+room_list = Array[PackedScene]([ExtResource("5_7mycd"), ExtResource("4_7mycd"), ExtResource("5_4c57u"), ExtResource("6_efxa6"), ExtResource("7_dg77c")])
 
 [node name="HUD" parent="." unique_id=2134718799 instance=ExtResource("3_1bvp3")]
 

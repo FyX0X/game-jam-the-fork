@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cbux6p15g0ic7"]
+
+[ext_resource type="PackedScene" uid="uid://bectce1evxuqc" path="res://BaseRoom/base_room.tscn" id="1_rk6ki"]
+[ext_resource type="PackedScene" uid="uid://dc5wgedcfy0pk" path="res://Enemy/tree.tscn" id="2_rl1w3"]
+[ext_resource type="PackedScene" uid="uid://kpf32gyrqqyg" path="res://Enemy/fire.tscn" id="3_2oyym"]
+
+[node name="Room05" unique_id=1686932265 instance=ExtResource("1_rk6ki")]
+enemy_scenes = Array[PackedScene]([ExtResource("2_rl1w3"), ExtResource("3_2oyym"), ExtResource("3_2oyym")])

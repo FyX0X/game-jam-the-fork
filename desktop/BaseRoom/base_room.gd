@@ -5,8 +5,7 @@ class_name BaseRoom
 signal room_cleared
 
 # This allows you to choose which enemy scene to load for each room
-@export var enemy_scene: PackedScene 
-@export var enemy_count: int = 3
+@export var enemy_scenes: Array[PackedScene] 
 
 var game_manager: GameManager = null
 
@@ -17,13 +16,13 @@ func _ready():
 func spawn_enemies():
 	# Loop through the Marker3Ds we placed in the 
 	var spawns = $Markers.get_children()
-	for i in range(min(enemy_count, $Markers.get_child_count())):
+	var spawn_count: int = min(spawns.size(), enemy_scenes.size())
+	for i in range(spawn_count):
 		var marker = spawns[i]
-		if enemy_scene:
-			var enemy: BaseEnemy = enemy_scene.instantiate()
-			enemy.game_manager = game_manager
-			$Enemies.add_child(enemy)
-			enemy.global_position = marker.global_position
+		var enemy: BaseEnemy = enemy_scenes[i].instantiate()
+		enemy.game_manager = game_manager
+		$Enemies.add_child(enemy)
+		enemy.global_position = marker.global_position
 
 func get_enemies() -> Array[BaseEnemy]:
 	var list: Array[BaseEnemy] = []

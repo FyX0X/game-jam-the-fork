@@ -7,6 +7,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0fbet")
@@ -25,3 +27,31 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Je suis du texte"
+
+[node name="Edgar" type="Button" parent="." unique_id=1360434562]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 97.0
+offset_right = 320.0
+offset_bottom = 198.0
+text = "Edgar"
+
+[node name="Martin" type="Button" parent="." unique_id=389522147]
+layout_mode = 0
+offset_left = 411.0
+offset_top = 89.0
+offset_right = 629.0
+offset_bottom = 190.0
+text = "Robin"
+
+[node name="Robin" type="Button" parent="." unique_id=546511705]
+layout_mode = 0
+offset_left = 739.0
+offset_top = 91.0
+offset_right = 957.0
+offset_bottom = 192.0
+text = "Martin"
+
+[connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]
+[connection signal="pressed" from="Martin" to="." method="_on_martin_pressed"]
+[connection signal="pressed" from="Robin" to="." method="_on_robin_pressed"]

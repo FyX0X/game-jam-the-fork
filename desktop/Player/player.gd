@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 	mana += mana_regen * delta
 	stats_changed.emit(health, mana)
 	
-	for level in range(1, 3):
+	for level in range(1, 4):
 		var input_map_cast_spell: String = "p{id}_cast_spell_{lvl}".format({"id": player_id, "lvl": level})
 	
 		if (Input.is_action_just_pressed(input_map_cast_spell)):
@@ -48,6 +48,10 @@ func _process(delta: float) -> void:
 			cast_spell(enemy, Spell.Element.NEUTRAL, level)
 
 func cast_spell(target: BaseEnemy, type: Spell.Element, power_level: int):
+	if !is_instance_valid(target):
+		print("cast_spell: aborting target was null")
+		return
+	
 	var spell: Spell = spell_scene.instantiate() as Spell
 	
 	# Setup BEFORE adding to tree

@@ -3,12 +3,16 @@ extends Control
 
 var udp = PacketPeerUDP.new()
 # Replace with your PC's local IP address (e.g., "192.168.1.15")
-var pc_ip = "10.54.140.1" 
+#var pc_ip = "10.54.140.1" #Robin
+var pc_ip = "10.54.140.52" #Edgar
+#var pc_ip = "10.54.140.173" #Martin
 var port = 8080
 var can_send = true
 var recording = false
 var quiet_time = 0.0
-var threshold = 10.0 # Minimum acceleration to start 'drawing'
+var start_threshold = 12.0 # Minimum acceleration to start 'drawing'
+var rotation_threshold = 0.5
+var linear_threshold = 10
 var stop_delay = 0.3
 var sensitivity = 3
 var points = []
@@ -21,50 +25,38 @@ func _ready():
 		print("Erreur de bind : ", err)
 
 func _process(delta):
-	"""var bytes = "ping".to_utf8_buffer()
-	udp.set_dest_address(pc_ip, port)
-	udp.put_packet(bytes)"""
-	"""var movement = detect_flick()
-	# Bundle data into a dictionary
-	if movement != "":
-		if can_send:
-			var bytes = movement.to_utf8_buffer()
-			udp.set_dest_address(pc_ip, port)
-			udp.put_packet(bytes)
-			print("envoyé" + movement)"""
 	if udp.get_available_packet_count() > 0:
 		var packet = udp.get_packet()
-		var message = packet.get_string_from_utf8()
-		
-		if message == "VIBRATION":
+		if packet.get_string_from_utf8() == "VIBRATION":
 			Input.vibrate_handheld(500)
-			
-	var motion = (Input.get_accelerometer() - Input.get_gravity()).length()
-	# DÉTECTION DU DÉBUT (Uniquement sur dépassement du seuil)
-	if motion > threshold and not recording:
+
+	# 1. CALCUL DES FORCES
+	var linear_accel = (Input.get_accelerometer() - Input.get_gravity()).length()
+	var rotation_speed = Input.get_gyroscope().length() # Vitesse de rotation (très fiable)
+	
+	# 2. DÉTECTION DU LANCEMENT (Coup sec / Flick)
+	if linear_accel > start_threshold and not recording:
 		recording = true
 		send_to_pc("SPELL_BEGIN")
 		quiet_time = 0.0
 
-	# GESTION DE L'ENREGISTREMENT EN COURS (CORRECTION 1)
+	# 3. MAINTIEN DU SORT (Correction pour mouvement vers le bas)
 	if recording:
-		if motion > threshold:
-			quiet_time = 0.0 # Reset du timer tant qu'on bouge fort
-		else:
-			quiet_time += delta # On incrémente le silence si le mouvement est faible
+		# On reste en mode "recording" si on bouge (accel) OU si on pivote (gyro)
+		# Le gyroscope empêche le sort de se couper lors d'un mouvement vers le bas fluide
+		if linear_accel > linear_threshold or rotation_speed > rotation_threshold:
+			quiet_time = 0.0 
 			
-		# Tant qu'on est sous le délai d'arrêt, on continue d'envoyer les points
-		# même si motion < threshold
-		if quiet_time < stop_delay:
 			var current_pos = get_air_coordinates()
 			send_to_pc(current_pos)
 			points.append(current_pos)
 		else:
-			# Trop de silence : fin du sort
+			quiet_time += delta
+			
+		if quiet_time >= stop_delay:
 			send_to_pc("SPELL_END")
 			recording = false
 			points = []
-			quiet_time = 0.0
 
 func get_air_coordinates() -> Vector2:
 	# Use Pitch and Yaw (Euler angles) to define a 2D plane in front of the user
@@ -109,3 +101,15 @@ func detect_flick():
 	if linear_accel.y < -15:
 		return "SORT_BAS"
 	return ""
+
+
+func _on_edgar_pressed() -> void:
+	pc_ip = "10.54.140.52"
+
+
+func _on_martin_pressed() -> void:
+	pc_ip = "10.54.140.1"
+
+
+func _on_robin_pressed() -> void:
+	pc_ip = "10.54.140.1"

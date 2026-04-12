@@ -24,7 +24,8 @@ func _physics_process(delta):
 
 func take_damage(amount):
 	current_health -= amount
-	$AnimationPlayer.play("Hurt")
+	$AnimationPlayer.play("hurt")
+	$AnimationPlayer.queue("idle")
 	if current_health <= 0:
 		die()
 

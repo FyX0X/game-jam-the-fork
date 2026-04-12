@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c8rbg6ntn4nqh"]
+
+[ext_resource type="PackedScene" uid="uid://dafd4qs220arj" path="res://Enemy/base_enemy.tscn" id="1_rlhut"]
+[ext_resource type="Texture2D" uid="uid://coygrkj8bgrdl" path="res://assets/images/TrunkLArbre.png" id="2_ojx55"]
+
+[node name="Tree" unique_id=780886422 instance=ExtResource("1_rlhut")]
+enemy_name = "Tree"
+max_health = 200
+resistance = 2
+weakness = 1
+damage = 2
+
+[node name="Sprite3D" parent="." index="0" unique_id=1948572329]
+texture = ExtResource("2_ojx55")

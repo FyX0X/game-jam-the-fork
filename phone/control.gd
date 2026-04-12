@@ -130,4 +130,4 @@ func _on_nael_pressed() -> void:
 
 
 func _on_book_pressed() -> void:
-	send_to_pc(str(player_id) + ":" + "TOGGLE_BOOK")
+	send_to_pc("TOGGLE_BOOK")

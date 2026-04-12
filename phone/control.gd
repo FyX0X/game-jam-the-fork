@@ -63,7 +63,10 @@ func get_air_coordinates() -> Vector2:
 	# Use Pitch and Yaw (Euler angles) to define a 2D plane in front of the user
 	var gyro = Input.get_gyroscope()
 	var last_p = Vector2.ZERO if points.size() == 0 else points[-1]
-	return last_p + Vector2(-gyro.x, gyro.z) * sensitivity
+	if player_id == 1:
+		return last_p + Vector2(-gyro.x, gyro.z) * sensitivity
+	else:
+		return last_p + Vector2(gyro.x, gyro.z) * sensitivity
 	
 """func get_air_coordinates() -> Vector2:
 	var gyro = Input.get_gyroscope()

@@ -8,6 +8,8 @@ signal room_cleared
 @export var enemy_scene: PackedScene 
 @export var enemy_count: int = 3
 
+var game_manager: GameManager = null
+
 func _ready():
 	spawn_enemies()
 	$Enemies.child_exiting_tree.connect(_on_enemy_removed)
@@ -18,7 +20,8 @@ func spawn_enemies():
 	for i in range(min(enemy_count, $Markers.get_child_count())):
 		var marker = spawns[i]
 		if enemy_scene:
-			var enemy = enemy_scene.instantiate()
+			var enemy: BaseEnemy = enemy_scene.instantiate()
+			enemy.game_manager = game_manager
 			$Enemies.add_child(enemy)
 			enemy.global_position = marker.global_position
 

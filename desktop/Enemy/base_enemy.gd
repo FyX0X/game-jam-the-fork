@@ -8,10 +8,18 @@ class_name BaseEnemy
 @export var damage: int = 10
 var current_health: int
 
+@export_group("Visuals")
+@export var idle_texture: Texture2D
+@export var attack_texture: Texture2D
+
+var game_manager: GameManager = null
+
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func _ready():
 	current_health = max_health
+	if idle_texture:
+		$Sprite3D.texture = idle_texture
 	$AnimationPlayer.play("idle")
 	$AttackTimer.wait_time = randf() + 0.5
 	$AttackTimer.start()
@@ -42,10 +50,24 @@ func die():
 
 
 func _on_attack_timer_timeout() -> void:
-	return 
-	$AnimationPlayer.play("attack")
-	var main_node = get_tree().root.find_child("Main", true, false)
-	var target: Player = main_node.get_random_player()
+	# 1. Change to Attack Texture
+	if attack_texture:
+		$Sprite3D.texture = attack_texture
+	
+	# 2. Play the 'squish' or 'lunge' from your AnimationPlayer
+	# $AnimationPlayer.play("attack_movement") 
+	
+
+	var target: Player = game_manager.get_random_player()
 	target.take_damage(damage)
 	
 	print("enemy: ", enemy_name, " attacks player")
+	
+	# 4. Create a quick timer to swap back to idle
+	# 0.2 seconds is usually a good 'impact' duration
+	await get_tree().create_timer(0.2).timeout
+	
+	# 5. Change back to Idle Texture
+	if idle_texture:
+		$Sprite3D.texture = idle_texture
+		

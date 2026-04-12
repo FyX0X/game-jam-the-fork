@@ -55,6 +55,7 @@ func load_room(index: int):
 	# 2. Instance the new room
 	var new_room_resource = room_list[index]
 	current_room_node = new_room_resource.instantiate() as BaseRoom
+	current_room_node.game_manager = self
 	
 	# 3. Add it to the "World" slot
 	$World.add_child(current_room_node)

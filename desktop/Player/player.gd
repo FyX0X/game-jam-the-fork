@@ -16,7 +16,12 @@ var wand_list: Array[Texture2D] = [
 	preload("res://assets/images/SphereWand.png"),
 	preload("res://assets/images/FutureWand.png"),
 	preload("res://assets/images/WandDOOM.png"),
-	preload("res://assets/images/Baguette2.png")
+	preload("res://assets/images/Baguette2.png"),
+	preload("res://assets/images/SabreLaser.png"),
+	preload("res://assets/images/StarWand.png"),
+	preload("res://assets/images/DeathWand.png"),
+	preload("res://assets/images/PainBaguette.png")
+	
 ]
 
 var current_wand_index: int = 0

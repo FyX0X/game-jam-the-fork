@@ -1,45 +1,38 @@
 shader_type canvas_item;
 
-uniform vec4 color_bright : source_color = vec4(0.4, 0.2, 0.8, 1.0);
-uniform vec4 color_dark : source_color = vec4(0.05, 0.0, 0.1, 1.0);
-uniform float speed : hint_range(0.0, 5.0) = 0.5;
-uniform float scale : hint_range(0.1, 10.0) = 2.0; // Contrôle la taille des nuages
+uniform vec4 color_main : source_color = vec4(0.1, 0.5, 0.9, 1.0);
+uniform vec4 color_accent : source_color = vec4(0.8, 0.2, 1.0, 1.0);
+uniform float intensity : hint_range(1.0, 5.0) = 2.5; // Pour le Bloom/Glow
 
-float noise(vec2 uv) {
-    return fract(sin(dot(uv, vec2(12.9898, 78.233))) * 43758.5453);
-}
-
-// Bruit plus doux pour éviter le clignotement sec
-float smooth_noise(vec2 uv) {
-    vec2 i = floor(uv);
-    vec2 f = fract(uv);
-    f = f * f * (3.0 - 2.0 * f);
-    
-    float a = noise(i);
-    float b = noise(i + vec2(1.0, 0.0));
-    float c = noise(i + vec2(0.0, 1.0));
-    float d = noise(i + vec2(1.0, 1.0));
-    
-    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
 }
 
 void fragment() {
-    // On utilise SCREEN_UV pour que la texture ne dépende pas de l'épaisseur de la ligne
-    vec2 uv = SCREEN_UV * scale;
-    float t = TIME * speed;
+    // UV centré pour faire un dégradé sur la largeur du trait
+    float dist_from_center = abs(UV.y - 0.5) * 2.0;
+    float edge_mask = pow(1.0 - dist_from_center, 3.0);
     
-    // Superposition de couches de bruit pour l'effet nébuleuse
-    float n = smooth_noise(uv + t * 0.1);
-    n += smooth_noise(uv * 2.0 - t * 0.05) * 0.5;
-    n /= 1.5;
+    // Coordonnées d'écran pour la texture de fond
+    vec2 uv = SCREEN_UV * 4.0;
+    float t = TIME * 0.4;
     
-    vec4 final_color = mix(color_dark, color_bright, n);
+    // Bruit multicouche
+    float n = hash(floor(uv + t)) * 0.1; 
+    n += sin(uv.x * 2.0 + t) * cos(uv.y * 2.0 - t) * 0.5;
     
-    // Étoiles fixes et nettes
-    float stars = pow(smooth_noise(SCREEN_UV * 30.0), 20.0) * 3.0;
-    final_color += vec4(stars);
+    // Mélange des couleurs
+    vec4 galaxy = mix(color_main, color_accent, n + 0.5);
     
-    // On applique la couleur uniquement là où la ligne est dessinée
-    // On multiplie par COLOR.a pour respecter l'opacité du Line2D
-    COLOR = vec4(final_color.rgb, COLOR.a);
+    // On force la brillance au centre du trait
+    vec3 final_rgb = galaxy.rgb * edge_mask * intensity;
+    
+    // Étoiles scintillantes
+    if (hash(uv + floor(TIME * 2.0)) > 0.98) {
+        final_rgb += vec3(1.5);
+    }
+
+    COLOR = vec4(final_rgb, edge_mask * COLOR.a);
 }

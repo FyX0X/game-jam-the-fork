@@ -11,13 +11,18 @@ config_version=5
 [application]
 
 config/name="GameJamTheFork"
-run/main_scene="uid://cjdja1q7jedhd"
+run/main_scene="uid://cba2rfre1mm1o"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Detection="*uid://dynnhi1djm4dp"
+Global="*uid://ch2f24hdafhi"
+
+[display]
+
+window/size/mode=3
 
 [editor]
 

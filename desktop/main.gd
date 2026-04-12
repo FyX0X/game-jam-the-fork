@@ -49,7 +49,7 @@ func _ready() -> void:
 	active_players.append(player1)
 	player1.show()
 	
-	if (two_player_mode):
+	if Global.nb_joueurs == 2:
 		active_players.append(player2)
 		player2.show()
 	else:

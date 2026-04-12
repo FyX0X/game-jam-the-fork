@@ -1,6 +1,9 @@
 extends CharacterBody3D
 class_name BaseEnemy
 
+
+@onready var health_bar = $HealthBarContainer/SubViewport/HealthBar
+
 @export var enemy_name: String = "Base Enemy"
 @export var max_health: int = 100
 @export var resistance = Spell.Element.NEUTRAL
@@ -24,6 +27,10 @@ func _ready():
 	$AnimationPlayer.play("idle")
 	$AttackTimer.wait_time = randf() + 0.5
 	$AttackTimer.start()
+	
+	health_bar.max_value = max_health
+	health_bar.min_value = 0
+	update_ui()
 
 func _physics_process(delta):
 	# All enemies use this basic gravity logic
@@ -35,6 +42,7 @@ func take_damage(amount):
 	current_health -= amount
 	$AnimationPlayer.play("hurt")
 	$AnimationPlayer.queue("idle")
+	update_ui()
 	if current_health <= 0:
 		die()
 
@@ -74,3 +82,8 @@ func _on_attack_timer_timeout() -> void:
 	if idle_texture:
 		$Sprite3D.texture = idle_texture
 		
+
+
+
+func update_ui():
+	health_bar.value = current_health

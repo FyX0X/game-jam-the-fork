@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dafd4qs220arj"]
 
 [ext_resource type="Script" uid="uid://nexr2hr3jxp2" path="res://Enemy/base_enemy.gd" id="1_qsll7"]
+[ext_resource type="Texture2D" uid="uid://d21k6kv8sf0jg" path="res://assets/images/rectangle.png" id="2_qsll7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xjnqo"]
 
@@ -106,6 +107,9 @@ _data = {
 &"idle": SubResource("Animation_qsll7")
 }
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_qsll7"]
+viewport_path = NodePath("HealthBarContainer/SubViewport")
+
 [node name="BaseEnemy" type="CharacterBody3D" unique_id=780886422]
 script = ExtResource("1_qsll7")
 metadata/_edit_group_ = true
@@ -124,5 +128,23 @@ shape = SubResource("CapsuleShape3D_xjnqo")
 libraries/ = SubResource("AnimationLibrary_r6ij1")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=32954614]
+
+[node name="HealthBarContainer" type="Node3D" parent="." unique_id=1440927642]
+
+[node name="Sprite3D" type="Sprite3D" parent="HealthBarContainer" unique_id=198712967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+texture = SubResource("ViewportTexture_qsll7")
+
+[node name="SubViewport" type="SubViewport" parent="HealthBarContainer" unique_id=524175159]
+transparent_bg = true
+size = Vector2i(150, 20)
+
+[node name="HealthBar" type="TextureProgressBar" parent="HealthBarContainer/SubViewport" unique_id=1174195907]
+offset_right = 150.0
+offset_bottom = 40.0
+texture_under = ExtResource("2_qsll7")
+texture_progress = ExtResource("2_qsll7")
+tint_under = Color(0, 0, 0, 1)
+tint_progress = Color(1, 0, 0, 1)
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

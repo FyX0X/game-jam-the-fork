@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://caa66w5n0f540" path="res://Player/player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqa6uv2x1qslk" path="res://HUD/hud.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://cw42fp3whi1xq" path="res://BaseRoom/room_02.tscn" id="4_7mycd"]
-[ext_resource type="PackedScene" path="res://BaseRoom/room_01.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://ct76uu6e2svar" path="res://BaseRoom/room_01.tscn" id="5_7mycd"]
+[ext_resource type="PackedScene" uid="uid://ntfeowhfpc7y" path="res://Interpretation/interpretation.tscn" id="7_272bh"]
 
 [node name="Main" type="Node" unique_id=1401410219]
 script = ExtResource("1_ig7tw")
@@ -23,3 +24,5 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1, 3)
 player_id = 2
 
 [node name="World" type="Node3D" parent="." unique_id=951475028]
+
+[node name="Interpretation" parent="." unique_id=789893015 instance=ExtResource("7_272bh")]

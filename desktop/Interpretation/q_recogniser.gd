@@ -5,7 +5,7 @@ const SAMPLING_RES : int = 64
 const MAX_INT_COORDS : int = 1024
 const LUT_SIZE : int = 64
 const LUT_SCALE_FACTOR : int = MAX_INT_COORDS / LUT_SIZE
-@export var tolerance_maximum : float = 7500000.0
+@export var tolerance_maximum : float = 6500000.0
 
 @export var early_abandoning : bool = true
 @export var lower_bounding : bool = true

@@ -141,6 +141,11 @@ offset_bottom = 921.0
 grow_horizontal = 0
 text = "Show Book"
 
+[node name="ChangeSkin" type="Button" parent="." unique_id=1858366911]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
 [connection signal="pressed" from="Control/Edgar" to="." method="_on_edgar_pressed"]
 [connection signal="pressed" from="Control/Martin" to="." method="_on_martin_pressed"]
 [connection signal="pressed" from="Control/Robin" to="." method="_on_robin_pressed"]
@@ -148,3 +153,4 @@ text = "Show Book"
 [connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
 [connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]
 [connection signal="pressed" from="Book" to="." method="_on_book_pressed"]
+[connection signal="pressed" from="ChangeSkin" to="." method="_on_change_skin_pressed"]

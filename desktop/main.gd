@@ -11,8 +11,34 @@ var active_players = []
 var current_room_node: BaseRoom = null
 var current_room_index: int = 0
 
+# Dictionary mapping spell name to its stats
+var spell_data: Dictionary = {
+	"Fireball": {
+		"element": Spell.Element.FIRE,
+		"level": 1
+	},
+	"StoneMissile": {
+		"element": Spell.Element.ROCK,
+		"level": 1
+	},
+	"Ice": {
+		"element": Spell.Element.ICE,
+		"level": 1
+	},
+	"Plant": {
+		"element": Spell.Element.PLANTS,
+		"level": 2
+	},
+	"Heal": {
+		"element": Spell.Element.HOLY,
+		"level": 1
+	}
+}
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$Interpretation.spell_recognized.connect(process_spell_signal)
+	
 	# Give the players a direct link to this script
 	player1.game_manager = self
 	player2.game_manager = self
@@ -37,6 +63,16 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func process_spell_signal(p_id: int, spell_name: String) -> void:
+	if !spell_data.has(spell_name):
+		return
+	
+	print("process_spell_signal: p:%d, spell_name: %s", p_id, spell_name)
+	var player: Player = player1 if p_id == 1 else player2
+	var enemy: BaseEnemy = get_front_enemy()
+	var spell_dict = spell_data[spell_name]
+	player.cast_spell(enemy, spell_dict["element"], spell_dict["level"])
+	
 
 func setup_ui():
 	# Loop through the active_players list we created earlier

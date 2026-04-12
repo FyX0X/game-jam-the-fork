@@ -134,3 +134,7 @@ func _on_nael_pressed() -> void:
 
 func _on_book_pressed() -> void:
 	send_to_pc("TOGGLE_BOOK")
+
+
+func _on_change_skin_pressed() -> void:
+	send_to_pc("CHANGE_SKIN")

@@ -1,4 +1,5 @@
 extends Control
+@onready var debug_screen = $DebugScreen# Assure-toi que le nom correspond au noeud dans ton arbre
 
 # Il te faut probablement un bouton "Retour" ou "Fermer" dans ton menu Debug
 func _on_close_pressed() -> void:
@@ -19,4 +20,8 @@ func _on_robin_pressed() -> void:
 	
 func _on_nael_pressed() -> void:
 	get_parent().pc_ip = "10.54.140.58"
+	hide()
+
+
+func _on_return_pressed() -> void:
 	hide()

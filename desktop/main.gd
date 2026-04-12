@@ -41,7 +41,7 @@ var spell_data: Dictionary = {
 func _ready() -> void:
 	$Interpretation.spell_recognized.connect(process_spell_signal)
 	Detection.toggle_book.connect(toggle_player_book_hud)
-	
+	Detection.point_received.connect(send_point_to_move_wand)
 	# Give the players a direct link to this script
 	player1.game_manager = self
 	player2.game_manager = self
@@ -162,3 +162,8 @@ func toggle_player_book_hud(player_index: int) -> void:
 	var player: Player = player1 if player_index == 1 else player2
 	if active_players.has(player):
 		player.toggle_small_book()
+
+func send_point_to_move_wand(player_index: int, pos: Vector2) -> void:
+	var player: Player = player1 if player_index == 1 else player2
+	if active_players.has(player):
+		player.move_wand(pos)

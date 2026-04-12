@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1ymbmewphnkt"]
 
 [ext_resource type="Script" uid="uid://rnsqprd421v6" path="res://control.gd" id="1_0fbet"]
+[ext_resource type="PackedScene" uid="uid://cdy2qqhjpspvc" path="res://Debug/debug_screen.tscn" id="2_62e2m"]
 
 [node name="Control" type="Control" unique_id=639991082]
 layout_mode = 3
@@ -131,10 +132,16 @@ offset_bottom = 120.69299
 theme_override_font_sizes/font_size = 30
 text = "Debug"
 
-[node name="DebugScreen" type="Control" parent="." unique_id=1685006693]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="DebugScreen" parent="." unique_id=1078145214 instance=ExtResource("2_62e2m")]
+visible = false
+layout_mode = 1
+anchor_left = 0.063
+anchor_top = 0.5
+anchor_bottom = 0.76600003
+offset_left = -45.738
+offset_right = 0.0
+offset_bottom = 0.25195313
+grow_vertical = 2
 
 [connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
 [connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]

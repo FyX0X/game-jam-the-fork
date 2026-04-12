@@ -4,20 +4,22 @@
 
 [node name="Control" type="Control" unique_id=1078145214]
 layout_mode = 3
-anchor_left = 0.5
-anchor_top = 0.131
-anchor_right = 0.5
-anchor_bottom = 0.131
-offset_left = -357.0
-offset_right = 372.0
-offset_bottom = 276.32
+anchor_top = 0.69600004
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+offset_top = 50.119934
+offset_right = 2.0
+offset_bottom = -62.67993
 grow_horizontal = 2
 script = ExtResource("1_db5wg")
 
 [node name="Edgar" type="Button" parent="." unique_id=1529058497]
 layout_mode = 1
-offset_right = 218.0
-offset_bottom = 101.0
+offset_left = 15.0
+offset_top = -5.0
+offset_right = 233.0
+offset_bottom = 96.0
 text = "Edgar"
 
 [node name="Martin" type="Button" parent="." unique_id=1991153402]
@@ -52,3 +54,17 @@ offset_right = -499.0
 offset_bottom = 222.78198
 grow_horizontal = 0
 text = "Nael"
+
+[node name="Return" type="Button" parent="." unique_id=1178389406]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 124.0
+offset_right = 727.0
+offset_bottom = 235.0
+text = "Return"
+
+[connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]
+[connection signal="pressed" from="Martin" to="." method="_on_martin_pressed"]
+[connection signal="pressed" from="Robin" to="." method="_on_robin_pressed"]
+[connection signal="pressed" from="Nael" to="." method="_on_nael_pressed"]
+[connection signal="pressed" from="Return" to="." method="_on_return_pressed"]

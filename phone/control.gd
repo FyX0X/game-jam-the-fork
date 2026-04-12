@@ -115,7 +115,6 @@ func _on_player_1_pressed() -> void:
 func _on_player_2_pressed() -> void:
 	player_id = 2
 
-
 func _on_book_pressed() -> void:
 	send_to_pc("TOGGLE_BOOK")
 

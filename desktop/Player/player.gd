@@ -91,10 +91,10 @@ func cast_spell(target: Node3D, type: Spell.Element, power_level: int):
 	
 	# Setup BEFORE adding to tree
 	spell.setup(type, power_level)
-	if spell.element == Spell.Element.HOLY and mana >= spell.mana_cost:
+	if spell.element == Spell.Element.HOLY and mana >=5 * spell.mana_cost:
 		$AudioStreamPlayer3D.stream = heal_sound
 		$AudioStreamPlayer3D.play()
-		mana -= spell.mana_cost * 6
+		mana -= spell.mana_cost * 5
 		health += 50 + 40 * power_level
 		spell.queue_free()
 	# Check mana (the spell now knows its own cost based on level!)

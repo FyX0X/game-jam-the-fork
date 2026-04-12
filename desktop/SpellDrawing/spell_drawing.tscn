@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://qu68nptwa68y"]
 
 [ext_resource type="Script" uid="uid://ds7aiok3refhi" path="res://SpellDrawing/spell_drawing.gd" id="1_fhj53"]
+[ext_resource type="Shader" uid="uid://oyop82h12e48" path="res://SpellDrawing/test.gdshader" id="2_w48gx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhj53"]
+shader = ExtResource("2_w48gx")
+shader_parameter/color_bright = Color(0.4, 0.2, 0.8, 1)
+shader_parameter/color_dark = Color(0.05, 0, 0.1, 1)
+shader_parameter/speed = 1.0
 
 [node name="SpellDrawing" type="Node2D" unique_id=864804770]
 script = ExtResource("1_fhj53")
 
 [node name="Trace" type="Line2D" parent="." unique_id=375996418]
+material = SubResource("ShaderMaterial_fhj53")

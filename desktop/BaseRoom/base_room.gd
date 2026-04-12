@@ -7,11 +7,13 @@ signal room_cleared
 # This allows you to choose which enemy scene to load for each room
 @export var enemy_scenes: Array[PackedScene] 
 
+@onready var enemies: Node3D = $Enemies
+
 var game_manager: GameManager = null
 
 func _ready():
 	spawn_enemies()
-	$Enemies.child_exiting_tree.connect(_on_enemy_removed)
+	enemies.child_exiting_tree.connect(_on_enemy_removed)
 
 func spawn_enemies():
 	# Loop through the Marker3Ds we placed in the 
@@ -21,12 +23,12 @@ func spawn_enemies():
 		var marker = spawns[i]
 		var enemy: BaseEnemy = enemy_scenes[i].instantiate()
 		enemy.game_manager = game_manager
-		$Enemies.add_child(enemy)
+		enemies.add_child(enemy)
 		enemy.global_position = marker.global_position
 
 func get_enemies() -> Array[BaseEnemy]:
 	var list: Array[BaseEnemy] = []
-	list.assign($Enemies.get_children())
+	list.assign(enemies.get_children())
 	return list
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -39,6 +41,6 @@ func _on_enemy_removed(_node):
 	check_room_status.call_deferred()
 
 func check_room_status():
-	if $Enemies.get_child_count() == 0:
+	if enemies.get_child_count() == 0:
 		print("check_room_status: Room EMPTY !!!")
 		room_cleared.emit()

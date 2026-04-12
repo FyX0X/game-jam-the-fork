@@ -1,7 +1,8 @@
 extends Node
 class_name GestureRecognizer
 
-signal spell_recognized(spell_name: String, accuracy_score: float)
+
+signal spell_recognized(p_id: int, spell_name: String)
 
 # --- RECORDING MODE ---
 @export_group("Training Mode")
@@ -67,7 +68,7 @@ func _process_and_classify(p_id: int, stroke_data: Array[Vector3]) -> void:
 		if detected_spell != "":
 			print("🔮 Player ", p_id, " casted: ", detected_spell)
 			# On émet le signal avec l'ID du joueur
-			spell_recognized.emit(p_id, detected_spell, 1.0)
+			spell_recognized.emit(p_id, detected_spell)
 		else:
 			print("❓ Spell not recognized for player ", p_id)
 

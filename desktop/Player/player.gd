@@ -89,6 +89,8 @@ func take_damage(amount: float):
 		die()
 
 func die():
+	if !alive:
+		return
 	alive = false
 	health = 0
 	mana = 0

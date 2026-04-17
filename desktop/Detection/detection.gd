@@ -10,11 +10,21 @@ signal change_skin(p_id:int)
 var udp := PacketPeerUDP.new()
 var port := 8080
 
-
+func print_local_ip():
+	# Returns an array of all IP addresses associated with the device
+	var ips = IP.get_local_addresses()
+	
+	for ip in ips:
+		# We want to ignore '127.0.0.1' (loopback) 
+		# and only look for IPv4 addresses (which contain dots)
+		if ip.contains(".") and not ip.begins_with("127"):
+			print("Your Local IP is: ", ip)
+			
 func _ready() -> void:
 	var err = udp.bind(port)
 	if err == OK:
 		print("🟢 UDP Server listening on port: ", port)
+		print_local_ip()
 	else:
 		print("🔴 Error opening UDP port: ", err)
 

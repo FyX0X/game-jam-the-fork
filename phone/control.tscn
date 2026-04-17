@@ -121,14 +121,13 @@ grow_vertical = 0
 
 [node name="Debug" type="Button" parent="Control3" unique_id=1887610794]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
+anchors_preset = -1
+anchor_top = 5.2000003
+anchor_bottom = 5.2000003
 offset_left = -51.0
-offset_top = -50.0
+offset_top = -33.99156
 offset_right = 51.0
+offset_bottom = 34.00844
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 30
@@ -136,12 +135,9 @@ text = "Debug"
 
 [node name="DebugScreen" parent="." unique_id=1078145214 instance=ExtResource("2_62e2m")]
 layout_mode = 1
-anchor_left = 0.063
-anchor_top = 0.5
-anchor_bottom = 0.76600003
-offset_left = -45.738
-offset_bottom = 0.25195313
-grow_vertical = 2
+offset_left = -363.0
+offset_top = -445.0
+offset_bottom = -25.0
 
 [connection signal="pressed" from="Control2/Player 2" to="." method="_on_player_2_pressed"]
 [connection signal="pressed" from="Control2/Player 1" to="." method="_on_player_1_pressed"]

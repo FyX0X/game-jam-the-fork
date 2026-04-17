@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://cdy2qqhjpspvc"]
 
-[ext_resource type="Script" uid="uid://cxauvf1uwcg8" path="res://Debug/control.gd" id="1_db5wg"]
+[ext_resource type="Script" uid="uid://cxauvf1uwcg8" path="res://Debug/debug_screen.gd" id="1_db5wg"]
 
-[node name="Control" type="Control" unique_id=1078145214]
+[node name="DebugScreen" type="Control" unique_id=1078145214]
 layout_mode = 3
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.699
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.716
+anchor_bottom = 1.0
 offset_left = -360.0
+offset_top = -603.0
 offset_right = 360.0
-offset_bottom = 250.51996
+offset_bottom = -187.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_db5wg")
@@ -44,29 +46,47 @@ text = "Robin"
 
 [node name="Nael" type="Button" parent="." unique_id=838005013]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -111.0
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -55.5
 offset_right = 218.0
-grow_vertical = 0
+offset_bottom = 55.5
+grow_vertical = 2
 text = "Nael"
 
 [node name="Return" type="Button" parent="." unique_id=1178389406]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -203.0
+offset_left = -101.5
 offset_top = -111.0
-grow_horizontal = 0
+offset_right = 101.5
+grow_horizontal = 2
 grow_vertical = 0
 text = "Return"
+
+[node name="CustomIP" type="LineEdit" parent="." unique_id=875446862]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -426.0
+offset_top = -55.869995
+offset_bottom = 53.130005
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+placeholder_text = "enter custom IP"
 
 [connection signal="pressed" from="Edgar" to="." method="_on_edgar_pressed"]
 [connection signal="pressed" from="Martin" to="." method="_on_martin_pressed"]
 [connection signal="pressed" from="Robin" to="." method="_on_robin_pressed"]
 [connection signal="pressed" from="Nael" to="." method="_on_nael_pressed"]
 [connection signal="pressed" from="Return" to="." method="_on_return_pressed"]
+[connection signal="text_submitted" from="CustomIP" to="." method="_on_custom_ip_text_submitted"]

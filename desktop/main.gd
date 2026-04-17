@@ -132,12 +132,18 @@ func get_front_enemy() -> BaseEnemy:
 
 func _on_room_cleared() -> void:
 	print("Room cleared! Moving to next level...")
+	for player in active_players:
+		player.health += player.max_health * 0.25
 	
 	# Optional: Add a small delay so the player can see the last enemy explode
 	await get_tree().create_timer(1.5).timeout
 	
 	# Load the next index in the list
 	var next_index = current_room_index + 1
+	if next_index == 5:
+		get_tree().change_scene_to_file("res://EndMenu/win_menu.tscn")
+		return
+	
 	if next_index < room_list.size():
 		load_room(next_index)
 		return

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://chbtks35rqi71"]
+
+[ext_resource type="PackedScene" uid="uid://dafd4qs220arj" path="res://Enemy/base_enemy.tscn" id="1_48ypl"]
+[ext_resource type="Texture2D" uid="uid://jnmtmqm8eaca" path="res://assets/images/PipLeChampi.png" id="2_coo2n"]
+[ext_resource type="Texture2D" uid="uid://cta6bhox5nly" path="res://assets/images/PipLeChampiATK.png" id="3_nlf3f"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gpumo"]
+viewport_path = NodePath("HealthBarContainer/SubViewport")
+
+[node name="Champi" unique_id=780886422 instance=ExtResource("1_48ypl")]
+enemy_name = "Champi"
+max_health = 250
+resistance = 3
+weakness = 1
+idle_texture = ExtResource("2_coo2n")
+attack_texture = ExtResource("3_nlf3f")
+
+[node name="Sprite3D" parent="." index="0" unique_id=1948572329]
+offset = Vector2(0, 400)
+texture = ExtResource("2_coo2n")
+
+[node name="HealthBarContainer" parent="." index="4" unique_id=1440927642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Sprite3D" parent="HealthBarContainer" index="0" unique_id=198712967]
+texture = SubResource("ViewportTexture_gpumo")
